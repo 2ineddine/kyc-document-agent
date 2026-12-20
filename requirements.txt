@@ -1,0 +1,23 @@
+# Extraction
+pydantic>=2.7               # schemas the model's JSON must validate against
+openai>=1.40                # client for Ollama's OpenAI-compatible API
+rapidocr>=3.0               # PP-OCRv5 detection + Latin recognition, on onnxruntime
+onnxruntime>=1.18
+opencv-python-headless>=4.9
+pillow>=10
+
+# Agent
+langgraph>=0.4              # interrupt() for the human-review step
+langgraph-checkpoint-sqlite>=2.0
+rapidfuzz>=3.6              # name matching across documents and against the sanctions list
+
+# Synthetic documents, evaluation and report
+faker>=25
+numpy>=1.26
+pandas>=2.2
+matplotlib>=3.8
+pyyaml>=6
+
+# Tests and code style
+pytest>=8
+ruff>=0.6

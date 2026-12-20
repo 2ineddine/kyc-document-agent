@@ -1,0 +1,183 @@
+{
+ "overall": {
+  "fields": 3012,
+  "correct": 2635,
+  "accuracy": 0.8748339973439575,
+  "ci95": [
+   0.8625366680014205,
+   0.8861763943822273
+  ],
+  "documents": 288
+ },
+ "by_group": {
+  "midv": {
+   "fields": 1032,
+   "correct": 705,
+   "accuracy": 0.6831395348837209,
+   "ci95": [
+    0.6541188265077342,
+    0.7108018331761403
+   ],
+   "documents": 108
+  },
+  "synthetic": {
+   "fields": 1980,
+   "correct": 1930,
+   "accuracy": 0.9747474747474747,
+   "ci95": [
+    0.9668632097439854,
+    0.9807930950738991
+   ],
+   "documents": 180
+  }
+ },
+ "by_doc_type": {
+  "midv/identity": {
+   "fields": 1032,
+   "correct": 705,
+   "accuracy": 0.6831395348837209,
+   "ci95": [
+    0.6541188265077342,
+    0.7108018331761403
+   ],
+   "documents": 108
+  },
+  "synthetic/bank_statement": {
+   "fields": 540,
+   "correct": 518,
+   "accuracy": 0.9592592592592593,
+   "ci95": [
+    0.9390863097576823,
+    0.9729439578790708
+   ],
+   "documents": 60
+  },
+  "synthetic/identity": {
+   "fields": 660,
+   "correct": 644,
+   "accuracy": 0.9757575757575757,
+   "ci95": [
+    0.9609849173778906,
+    0.9850238895423145
+   ],
+   "documents": 60
+  },
+  "synthetic/payslip": {
+   "fields": 780,
+   "correct": 768,
+   "accuracy": 0.9846153846153847,
+   "ci95": [
+    0.9733026762043746,
+    0.9911779025247973
+   ],
+   "documents": 60
+  }
+ },
+ "by_quality": {
+  "midv/photo": {
+   "fields": 344,
+   "correct": 185,
+   "accuracy": 0.5377906976744186,
+   "ci95": [
+    0.484976495890193,
+    0.5897701704084901
+   ],
+   "documents": 36
+  },
+  "midv/scan_upright": {
+   "fields": 344,
+   "correct": 242,
+   "accuracy": 0.7034883720930233,
+   "ci95": [
+    0.6531913799473127,
+    0.7492906693532887
+   ],
+   "documents": 36
+  },
+  "midv/templates": {
+   "fields": 344,
+   "correct": 278,
+   "accuracy": 0.8081395348837209,
+   "ci95": [
+    0.7632156859355368,
+    0.8462571315768022
+   ],
+   "documents": 36
+  },
+  "synthetic/clean": {
+   "fields": 822,
+   "correct": 812,
+   "accuracy": 0.9878345498783455,
+   "ci95": [
+    0.9777517129019229,
+    0.9933788283544149
+   ],
+   "documents": 74
+  },
+  "synthetic/photo": {
+   "fields": 430,
+   "correct": 409,
+   "accuracy": 0.9511627906976744,
+   "ci95": [
+    0.9264969098002412,
+    0.9678387186872067
+   ],
+   "documents": 40
+  },
+  "synthetic/scan": {
+   "fields": 728,
+   "correct": 709,
+   "accuracy": 0.9739010989010989,
+   "ci95": [
+    0.9595977485916298,
+    0.9832292238023963
+   ],
+   "documents": 66
+  }
+ },
+ "classification": {
+  "synthetic_correct": 180,
+  "synthetic_n": 180,
+  "synthetic_by_keywords": 180,
+  "midv_keyword_correct": 87,
+  "midv_n": 108
+ },
+ "transactions": {
+  "statements": 60,
+  "true": 645,
+  "predicted": 645,
+  "matched": 637,
+  "precision": 0.9875968992248062,
+  "recall": 0.9875968992248062,
+  "f1": 0.9875968992248062,
+  "sign_errors": 8
+ },
+ "mrz_fusion": {
+  "documents_with_mrz": 105,
+  "documents_valid_mrz": 91,
+  "llm_accuracy": 0.9175824175824175,
+  "fused_accuracy": 0.9972527472527473,
+  "fields": 364
+ },
+ "median_timing": {
+  "bank_statement": {
+   "ocr_seconds": 7.03,
+   "llm_seconds": 255.574653911,
+   "prompt_tokens": 973.5,
+   "completion_tokens": 731.0
+  },
+  "identity": {
+   "ocr_seconds": 5.15,
+   "llm_seconds": 71.2843050815,
+   "prompt_tokens": 673.0,
+   "completion_tokens": 146.0
+  },
+  "payslip": {
+   "ocr_seconds": 9.51,
+   "llm_seconds": 149.510071804,
+   "prompt_tokens": 1173.5,
+   "completion_tokens": 214.0
+  }
+ },
+ "model": "ministral-3:3b"
+}

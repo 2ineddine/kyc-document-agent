@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+logs/
+
+# Documents and model outputs are rebuilt by the pipeline. MIDV-2020 is downloaded from its
+# FTP server; the synthetic documents are regenerated from the seed.
+data/*
+artifacts/*
+!**/.gitkeep
+
+# Committed on purpose: the evaluation results, so the README numbers can be checked
+!artifacts/results/
+artifacts/results/*
+!artifacts/results/*.csv
+!artifacts/results/*.json
+
+# LaTeX build files (report.pdf and the generated figures are kept)
+report/*.aux
+report/*.log
+report/*.fls
+report/*.fdb_latexmk
+report/*.out
+report/*.toc

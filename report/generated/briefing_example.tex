@@ -1,0 +1,25 @@
+% Written by step6_report.py from the audit trail - do not edit
+\begin{figure}[h]
+\centering\small
+\fbox{\begin{minipage}{0.93\textwidth}
+\textbf{Checks that failed} (written by the rules)\par
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item{} [AML-01] The customer's name does not match the UN Security Council consolidated sanctions list: failed. Potential match: JANG SUNG NAM (KPi.057, DPRK), name score 100, same date of birth
+\end{itemize}
+\medskip\hrule\medskip
+\textbf{Briefing} (written by ministral-3:3b, 134~s)\par\smallskip
+\textit{Summary.} The customer’s name does not match the UN Security Council consolidated sanctions list was flagged due to a potential match with JANG SUNG NAM (KPi.057, DPRK) with a name score of 100 and matching birth date.\par\smallskip
+\textit{Points to check.}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item{} [AML-01] Verify the exact spelling of the customer’s name in the identity document (SUNG NAM JANG) against the provided name in the sanctions list (JANG SUNG NAM) and confirm whether the birth date (1970-07-14) matches exactly. Also, cross-check the nationality (UTO) and issuing country (UTO) of the identity document with any additional records or official sources to ensure consistency.
+\end{itemize}
+\textit{Documents to request.}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item{} The customer’s official birth certificate or any document proving their current legal name and nationality to confirm discrepancies or verify the identity document’s details.
+\item{} A copy of the customer’s passport or another government-issued document that confirms their nationality and identity without ambiguity.
+\item{} A verification from the employer (VOISIN SA) confirming the employee’s name (M. SUNG NAM Jang) and employment details to ensure no discrepancies with the identity document.
+\end{itemize}
+\end{minipage}}
+\caption{What the reviewer receives for case\_033, the first case of the anomaly ``Name on UN sanctions list'': the failed checks, then the model's briefing, copied from the audit trail without editing.}
+\label{fig:briefing}
+\end{figure}

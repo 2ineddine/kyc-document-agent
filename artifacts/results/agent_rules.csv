@@ -1,0 +1,1021 @@
+case_id,anomaly,rule_id,severity,status,detail
+case_001,stale_statement,EX-01,high,pass,All required fields were read
+case_001,stale_statement,ID-01,high,pass,Identity document: passport
+case_001,stale_statement,ID-02,high,pass,Valid until 2028-05-11
+case_001,stale_statement,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_001,stale_statement,ID-04,high,pass,Visual zone and MRZ agree
+case_001,stale_statement,XD-01,high,pass,payslip: 'Mme COLIN Marthe' vs identity 'MARTHE COLIN'
+case_001,stale_statement,XD-02,high,pass,statement: 'MME COLIN MARTHE' vs identity 'MARTHE COLIN'
+case_001,stale_statement,XD-03,low,pass,Address similarity 100/100
+case_001,stale_statement,XD-04,medium,pass,Net pay 2686.24 credited on 2026-07-30
+case_001,stale_statement,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_001,stale_statement,DI-02,medium,pass,SIRET 39986987497307 valid
+case_001,stale_statement,DI-03,high,pass,IBAN FR7696012767726680584989357 check digits correct
+case_001,stale_statement,DI-04,high,pass,12 operations reconcile the balances
+case_001,stale_statement,DI-05,medium,fail,statement 129 days old
+case_001,stale_statement,AML-01,high,pass,No match among 733 listed individuals
+case_001,stale_statement,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_001,stale_statement,AML-03,high,pass,No cash deposits
+case_002,stale_statement,EX-01,high,pass,All required fields were read
+case_002,stale_statement,ID-01,high,pass,Identity document: passport
+case_002,stale_statement,ID-02,high,pass,Valid until 2030-10-24
+case_002,stale_statement,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_002,stale_statement,ID-04,high,pass,Visual zone and MRZ agree
+case_002,stale_statement,XD-01,high,pass,payslip: 'M. SIMÓ Baltasar' vs identity 'BALTASAR SIMÓ'
+case_002,stale_statement,XD-02,high,pass,statement: 'M SIMÓ BALTASAR' vs identity 'BALTASAR SIMÓ'
+case_002,stale_statement,XD-03,low,pass,Address similarity 100/100
+case_002,stale_statement,XD-04,medium,pass,Net pay 1720.58 credited on 2026-06-29
+case_002,stale_statement,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_002,stale_statement,DI-02,medium,pass,SIRET 29787534677876 valid
+case_002,stale_statement,DI-03,high,pass,IBAN FR7698810351984997369892211 check digits correct
+case_002,stale_statement,DI-04,high,pass,11 operations reconcile the balances
+case_002,stale_statement,DI-05,medium,fail,statement 160 days old
+case_002,stale_statement,AML-01,high,pass,No match among 733 listed individuals
+case_002,stale_statement,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_002,stale_statement,AML-03,high,pass,No cash deposits
+case_003,clean,EX-01,high,pass,All required fields were read
+case_003,clean,ID-01,high,pass,Identity document: id_card
+case_003,clean,ID-02,high,pass,Valid until 2034-07-13
+case_003,clean,ID-03,high,pass,"TD1 MRZ, all check digits correct"
+case_003,clean,ID-04,high,pass,Visual zone and MRZ agree
+case_003,clean,XD-01,high,pass,payslip: 'Mme CORDIER Laure' vs identity 'LAURE ÉLODIE CORDIER'
+case_003,clean,XD-02,high,pass,statement: 'MME CORDIER LAURE ÉLODIE' vs identity 'LAURE ÉLODIE CORDIER'
+case_003,clean,XD-03,low,pass,Address similarity 100/100
+case_003,clean,XD-04,medium,pass,Net pay 1720.57 credited on 2026-11-28
+case_003,clean,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_003,clean,DI-02,medium,pass,SIRET 29836957093184 valid
+case_003,clean,DI-03,high,pass,IBAN FR7696012231957011873097892 check digits correct
+case_003,clean,DI-04,high,pass,11 operations reconcile the balances
+case_003,clean,DI-05,medium,pass,Both documents within 90 days
+case_003,clean,AML-01,high,pass,No match among 733 listed individuals
+case_003,clean,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_003,clean,AML-03,high,pass,No cash deposits
+case_004,mrz_tampered,EX-01,high,pass,All required fields were read
+case_004,mrz_tampered,ID-01,high,pass,Identity document: id_card
+case_004,mrz_tampered,ID-02,high,pass,Valid until 2027-11-26
+case_004,mrz_tampered,ID-03,high,fail,"Wrong check digit(s): document_number, composite"
+case_004,mrz_tampered,ID-04,high,pass,Visual zone and MRZ agree
+case_004,mrz_tampered,XD-01,high,pass,payslip: 'DE BEER Jack' vs identity 'JACK JOOST DE BEER'
+case_004,mrz_tampered,XD-02,high,pass,statement: 'M DE BEER JACK JOOST' vs identity 'JACK JOOST DE BEER'
+case_004,mrz_tampered,XD-03,low,pass,Address similarity 100/100
+case_004,mrz_tampered,XD-04,medium,pass,Net pay 4243.31 credited on 2026-11-28
+case_004,mrz_tampered,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_004,mrz_tampered,DI-02,medium,pass,SIRET 18549145324410 valid
+case_004,mrz_tampered,DI-03,high,pass,IBAN FR7696012031029569801716324 check digits correct
+case_004,mrz_tampered,DI-04,high,pass,11 operations reconcile the balances
+case_004,mrz_tampered,DI-05,medium,pass,Both documents within 90 days
+case_004,mrz_tampered,AML-01,high,pass,No match among 733 listed individuals
+case_004,mrz_tampered,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_004,mrz_tampered,AML-03,high,pass,No cash deposits
+case_005,cash_deposits,EX-01,high,pass,All required fields were read
+case_005,cash_deposits,ID-01,high,pass,Identity document: passport
+case_005,cash_deposits,ID-02,high,pass,Valid until 2027-11-30
+case_005,cash_deposits,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_005,cash_deposits,ID-04,high,pass,Visual zone and MRZ agree
+case_005,cash_deposits,XD-01,high,pass,payslip: 'M. SCHNEIDER Alain' vs identity 'ALAIN SCHNEIDER'
+case_005,cash_deposits,XD-02,high,pass,statement: 'M SCHNEIDER ALAIN' vs identity 'ALAIN SCHNEIDER'
+case_005,cash_deposits,XD-03,low,pass,Address similarity 100/100
+case_005,cash_deposits,XD-04,medium,pass,Net pay 2487.77 credited on 2026-11-29
+case_005,cash_deposits,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_005,cash_deposits,DI-02,medium,pass,SIRET 52912808445855 valid
+case_005,cash_deposits,DI-03,high,pass,IBAN FR7691240837710933112898944 check digits correct
+case_005,cash_deposits,DI-04,high,pass,15 operations reconcile the balances
+case_005,cash_deposits,DI-05,medium,pass,Both documents within 90 days
+case_005,cash_deposits,AML-01,high,pass,No match among 733 listed individuals
+case_005,cash_deposits,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_005,cash_deposits,AML-03,high,fail,"4 cash deposit(s), total 4094.66 = 165% of the monthly net pay"
+case_006,clean,EX-01,high,pass,All required fields were read
+case_006,clean,ID-01,high,pass,Identity document: id_card
+case_006,clean,ID-02,high,pass,Valid until 2031-02-28
+case_006,clean,ID-03,high,pass,"TD1 MRZ, all check digits correct"
+case_006,clean,ID-04,high,pass,Visual zone and MRZ agree
+case_006,clean,XD-01,high,pass,payslip: 'Brian PAFFRATH-PEUKERT' vs identity 'BRIAN GIUSEPPE PAFFRATH-PEUKERT'
+case_006,clean,XD-02,high,pass,statement: 'M PAFFRATH-PEUKERT BRIAN GIUSEPPE' vs identity 'BRIAN GIUSEPPE PAFFRATH-PEUKERT'
+case_006,clean,XD-03,low,pass,Address similarity 100/100
+case_006,clean,XD-04,medium,pass,Net pay 2654.51 credited on 2026-11-28
+case_006,clean,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_006,clean,DI-02,medium,pass,SIRET 38299321057113 valid
+case_006,clean,DI-03,high,pass,IBAN FR7696012288599820622731146 check digits correct
+case_006,clean,DI-04,high,pass,12 operations reconcile the balances
+case_006,clean,DI-05,medium,pass,Both documents within 90 days
+case_006,clean,AML-01,high,pass,No match among 733 listed individuals
+case_006,clean,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_006,clean,AML-03,high,pass,No cash deposits
+case_007,name_mismatch_statement,EX-01,high,pass,All required fields were read
+case_007,name_mismatch_statement,ID-01,high,pass,Identity document: id_card
+case_007,name_mismatch_statement,ID-02,high,pass,Valid until 2034-05-25
+case_007,name_mismatch_statement,ID-03,high,pass,"TD1 MRZ, all check digits correct"
+case_007,name_mismatch_statement,ID-04,high,pass,Visual zone and MRZ agree
+case_007,name_mismatch_statement,XD-01,high,pass,payslip: 'Mme MORA-RAMIS Ani' vs identity 'ANI ADORA MORA-RAMIS'
+case_007,name_mismatch_statement,XD-02,high,fail,statement: 'M DUSE SILVIO SAVERIO' vs identity 'ANI ADORA MORA-RAMIS'
+case_007,name_mismatch_statement,XD-03,low,pass,Address similarity 100/100
+case_007,name_mismatch_statement,XD-04,medium,pass,Net pay 4513.04 credited on 2026-11-28
+case_007,name_mismatch_statement,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_007,name_mismatch_statement,DI-02,medium,pass,SIRET 20484259596775 valid
+case_007,name_mismatch_statement,DI-03,high,pass,IBAN FR7691240037100609685935381 check digits correct
+case_007,name_mismatch_statement,DI-04,high,pass,11 operations reconcile the balances
+case_007,name_mismatch_statement,DI-05,medium,pass,Both documents within 90 days
+case_007,name_mismatch_statement,AML-01,high,pass,No match among 733 listed individuals
+case_007,name_mismatch_statement,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_007,name_mismatch_statement,AML-03,high,pass,No cash deposits
+case_008,salary_mismatch,EX-01,high,pass,All required fields were read
+case_008,salary_mismatch,ID-01,high,pass,Identity document: id_card
+case_008,salary_mismatch,ID-02,high,pass,Valid until 2030-04-18
+case_008,salary_mismatch,ID-03,high,pass,"TD1 MRZ, all check digits correct"
+case_008,salary_mismatch,ID-04,high,pass,Visual zone and MRZ agree
+case_008,salary_mismatch,XD-01,high,pass,payslip: 'Mme PIZZIOL Donna' vs identity 'Donna Valentina Pizziol'
+case_008,salary_mismatch,XD-02,high,pass,statement: 'MME PIZZIOL DONNA VALENTINA' vs identity 'Donna Valentina Pizziol'
+case_008,salary_mismatch,XD-03,low,pass,Address similarity 100/100
+case_008,salary_mismatch,XD-04,medium,fail,No credit of the net pay 2335.13 on the statement
+case_008,salary_mismatch,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_008,salary_mismatch,DI-02,medium,pass,SIRET 82488619630732 valid
+case_008,salary_mismatch,DI-03,high,pass,IBAN FR7693305599392219765461391 check digits correct
+case_008,salary_mismatch,DI-04,high,fail,"Opening 2339.20 + operations -2707.50 = -368.30, printed closing balance 2912.72"
+case_008,salary_mismatch,DI-05,medium,pass,Both documents within 90 days
+case_008,salary_mismatch,AML-01,high,pass,No match among 733 listed individuals
+case_008,salary_mismatch,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_008,salary_mismatch,AML-03,high,pass,No cash deposits
+case_009,name_mismatch_statement,EX-01,high,pass,All required fields were read
+case_009,name_mismatch_statement,ID-01,high,pass,Identity document: id_card
+case_009,name_mismatch_statement,ID-02,high,pass,Valid until 2032-01-22
+case_009,name_mismatch_statement,ID-03,high,pass,"TD1 MRZ, all check digits correct"
+case_009,name_mismatch_statement,ID-04,high,pass,Visual zone and MRZ agree
+case_009,name_mismatch_statement,XD-01,high,pass,payslip: 'Mme Ciani Natalia' vs identity 'NATALIA NICOLETTA CIANI'
+case_009,name_mismatch_statement,XD-02,high,fail,statement: 'MME OLLIVIER AMÉLIE MARIANNE' vs identity 'NATALIA NICOLETTA CIANI'
+case_009,name_mismatch_statement,XD-03,low,pass,Address similarity 100/100
+case_009,name_mismatch_statement,XD-04,medium,pass,Net pay 1574.06 credited on 2026-11-29
+case_009,name_mismatch_statement,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_009,name_mismatch_statement,DI-02,medium,pass,SIRET 89713311259214 valid
+case_009,name_mismatch_statement,DI-03,high,pass,IBAN FR7696012453447214021223885 check digits correct
+case_009,name_mismatch_statement,DI-04,high,pass,11 operations reconcile the balances
+case_009,name_mismatch_statement,DI-05,medium,pass,Both documents within 90 days
+case_009,name_mismatch_statement,AML-01,high,pass,No match among 733 listed individuals
+case_009,name_mismatch_statement,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_009,name_mismatch_statement,AML-03,high,pass,No cash deposits
+case_010,clean,EX-01,high,pass,All required fields were read
+case_010,clean,ID-01,high,pass,Identity document: id_card
+case_010,clean,ID-02,high,pass,Valid until 2031-07-29
+case_010,clean,ID-03,high,pass,"TD1 MRZ, all check digits correct"
+case_010,clean,ID-04,high,fail,surname MATÍAS vs MRZ ESPANOL
+case_010,clean,XD-01,high,pass,payslip: 'M. ESPAÑOL Matías' vs identity 'ESPAÑOL MATÍAS'
+case_010,clean,XD-02,high,pass,statement: 'M ESPAÑOL MATÍAS' vs identity 'ESPAÑOL MATÍAS'
+case_010,clean,XD-03,low,pass,Address similarity 100/100
+case_010,clean,XD-04,medium,pass,Net pay 3887.13 credited on 2026-11-30
+case_010,clean,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_010,clean,DI-02,medium,pass,SIRET 07392731197962 valid
+case_010,clean,DI-03,high,pass,IBAN FR7691240320230513954397659 check digits correct
+case_010,clean,DI-04,high,pass,11 operations reconcile the balances
+case_010,clean,DI-05,medium,pass,Both documents within 90 days
+case_010,clean,AML-01,high,pass,No match among 733 listed individuals
+case_010,clean,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_010,clean,AML-03,high,pass,No cash deposits
+case_011,statement_unbalanced,EX-01,high,pass,All required fields were read
+case_011,statement_unbalanced,ID-01,high,pass,Identity document: id_card
+case_011,statement_unbalanced,ID-02,high,pass,Valid until 2029-12-01
+case_011,statement_unbalanced,ID-03,high,pass,"TD1 MRZ, all check digits correct"
+case_011,statement_unbalanced,ID-04,high,pass,Visual zone and MRZ agree
+case_011,statement_unbalanced,XD-01,high,pass,payslip: 'DOBES-HAUFFER Marko' vs identity 'MARKO DOBES-HAUFFER'
+case_011,statement_unbalanced,XD-02,high,pass,statement: 'MME DOBES-HAUFFER MARKO' vs identity 'MARKO DOBES-HAUFFER'
+case_011,statement_unbalanced,XD-03,low,pass,Address similarity 100/100
+case_011,statement_unbalanced,XD-04,medium,pass,Net pay 4686.62 credited on 2026-11-28
+case_011,statement_unbalanced,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_011,statement_unbalanced,DI-02,medium,pass,SIRET 38671300266818 valid
+case_011,statement_unbalanced,DI-03,high,pass,IBAN FR7696012879284538386775449 check digits correct
+case_011,statement_unbalanced,DI-04,high,fail,"Opening 842.25 + operations 2866.50 = 3708.75, printed closing balance 4213.30"
+case_011,statement_unbalanced,DI-05,medium,pass,Both documents within 90 days
+case_011,statement_unbalanced,AML-01,high,pass,No match among 733 listed individuals
+case_011,statement_unbalanced,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_011,statement_unbalanced,AML-03,high,pass,No cash deposits
+case_012,mrz_tampered,EX-01,high,pass,All required fields were read
+case_012,mrz_tampered,ID-01,high,pass,Identity document: id_card
+case_012,mrz_tampered,ID-02,high,pass,Valid until 2031-07-31
+case_012,mrz_tampered,ID-03,high,fail,"Wrong check digit(s): document_number, composite"
+case_012,mrz_tampered,ID-04,high,pass,Visual zone and MRZ agree
+case_012,mrz_tampered,XD-01,high,pass,payslip: 'VALLET Denis' vs identity 'Denis Paul Vallet'
+case_012,mrz_tampered,XD-02,high,pass,statement: 'M Vallet Denis Paul' vs identity 'Denis Paul Vallet'
+case_012,mrz_tampered,XD-03,low,pass,Address similarity 100/100
+case_012,mrz_tampered,XD-04,medium,pass,Net pay 3221.09 credited on 2026-11-30
+case_012,mrz_tampered,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_012,mrz_tampered,DI-02,medium,pass,SIRET 40794260679113 valid
+case_012,mrz_tampered,DI-03,high,pass,IBAN FR7696012168374553331966103 check digits correct
+case_012,mrz_tampered,DI-04,high,pass,9 operations reconcile the balances
+case_012,mrz_tampered,DI-05,medium,pass,Both documents within 90 days
+case_012,mrz_tampered,AML-01,high,pass,No match among 733 listed individuals
+case_012,mrz_tampered,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_012,mrz_tampered,AML-03,high,pass,No cash deposits
+case_013,clean,EX-01,high,pass,All required fields were read
+case_013,clean,ID-01,high,pass,Identity document: passport
+case_013,clean,ID-02,high,pass,Valid until 2035-08-05
+case_013,clean,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_013,clean,ID-04,high,pass,Visual zone and MRZ agree
+case_013,clean,XD-01,high,pass,payslip: 'Mme CORDIER Dominique' vs identity 'DOMINIQUE ALIX CORDIER'
+case_013,clean,XD-02,high,pass,statement: 'MME CORDIER DOMINIQUE ALIX' vs identity 'DOMINIQUE ALIX CORDIER'
+case_013,clean,XD-03,low,pass,Address similarity 100/100
+case_013,clean,XD-04,medium,pass,Net pay 1665.34 credited on 2026-11-28
+case_013,clean,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_013,clean,DI-02,medium,pass,SIRET 55683068566956 valid
+case_013,clean,DI-03,high,pass,IBAN FR7691240126771241465475510 check digits correct
+case_013,clean,DI-04,high,pass,11 operations reconcile the balances
+case_013,clean,DI-05,medium,pass,Both documents within 90 days
+case_013,clean,AML-01,high,pass,No match among 733 listed individuals
+case_013,clean,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_013,clean,AML-03,high,pass,No cash deposits
+case_014,clean,EX-01,high,pass,All required fields were read
+case_014,clean,ID-01,high,pass,Identity document: passport
+case_014,clean,ID-02,high,pass,Valid until 2034-05-14
+case_014,clean,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_014,clean,ID-04,high,pass,Visual zone and MRZ agree
+case_014,clean,XD-01,high,pass,payslip: 'Van Wijland Twan' vs identity 'TWAN VAN WIJLAND'
+case_014,clean,XD-02,high,pass,statement: 'M VAN WIJLAND TWAN' vs identity 'TWAN VAN WIJLAND'
+case_014,clean,XD-03,low,pass,Address similarity 100/100
+case_014,clean,XD-04,medium,pass,Net pay 2664.74 credited on 2026-11-28
+case_014,clean,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_014,clean,DI-02,medium,pass,SIRET 61520299144611 valid
+case_014,clean,DI-03,high,pass,IBAN FR7695870408023266928631773 check digits correct
+case_014,clean,DI-04,high,fail,"Opening 1428.73 + operations 1677.71 = 3106.44, printed closing balance 2706.44"
+case_014,clean,DI-05,medium,pass,Both documents within 90 days
+case_014,clean,AML-01,high,pass,No match among 733 listed individuals
+case_014,clean,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_014,clean,AML-03,high,pass,No cash deposits
+case_015,cash_deposits,EX-01,high,pass,All required fields were read
+case_015,cash_deposits,ID-01,high,pass,Identity document: passport
+case_015,cash_deposits,ID-02,high,pass,Valid until 2028-09-06
+case_015,cash_deposits,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_015,cash_deposits,ID-04,high,pass,Visual zone and MRZ agree
+case_015,cash_deposits,XD-01,high,pass,payslip: 'Mme BOULANGER Sophie' vs identity 'SOPHIE BOULANGER'
+case_015,cash_deposits,XD-02,high,pass,statement: 'MME BOULANGER SOPHIE' vs identity 'SOPHIE BOULANGER'
+case_015,cash_deposits,XD-03,low,pass,Address similarity 100/100
+case_015,cash_deposits,XD-04,medium,fail,No credit of the net pay 1404.04 on the statement
+case_015,cash_deposits,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_015,cash_deposits,DI-02,medium,pass,SIRET 03301320259871 valid
+case_015,cash_deposits,DI-03,high,pass,IBAN FR7698810520620736960594732 check digits correct
+case_015,cash_deposits,DI-04,high,fail,"Opening 1629.79 + operations 1738.28 = 3368.07, printed closing balance 6176.15"
+case_015,cash_deposits,DI-05,medium,pass,Both documents within 90 days
+case_015,cash_deposits,AML-01,high,pass,No match among 733 listed individuals
+case_015,cash_deposits,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_015,cash_deposits,AML-03,high,fail,"4 cash deposit(s), total 4195.27 = 299% of the monthly net pay"
+case_016,expired_id,EX-01,high,pass,All required fields were read
+case_016,expired_id,ID-01,high,pass,Identity document: passport
+case_016,expired_id,ID-02,high,fail,Expired on 2025-07-20 (onboarding 2026-12-07)
+case_016,expired_id,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_016,expired_id,ID-04,high,pass,Visual zone and MRZ agree
+case_016,expired_id,XD-01,high,pass,payslip: 'GAUTIER Antoine' vs identity 'ANTOINE GAUTIER'
+case_016,expired_id,XD-02,high,pass,statement: 'M GAUTIER ANTOINE' vs identity 'ANTOINE GAUTIER'
+case_016,expired_id,XD-03,low,pass,Address similarity 100/100
+case_016,expired_id,XD-04,medium,pass,Net pay 1389.97 credited on 2026-11-28
+case_016,expired_id,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_016,expired_id,DI-02,medium,pass,SIRET 53325719229483 valid
+case_016,expired_id,DI-03,high,pass,IBAN FR7698810014862712343443427 check digits correct
+case_016,expired_id,DI-04,high,pass,9 operations reconcile the balances
+case_016,expired_id,DI-05,medium,pass,Both documents within 90 days
+case_016,expired_id,AML-01,high,pass,No match among 733 listed individuals
+case_016,expired_id,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_016,expired_id,AML-03,high,pass,No cash deposits
+case_017,clean,EX-01,high,pass,All required fields were read
+case_017,clean,ID-01,high,pass,Identity document: passport
+case_017,clean,ID-02,high,pass,Valid until 2029-10-15
+case_017,clean,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_017,clean,ID-04,high,pass,Visual zone and MRZ agree
+case_017,clean,XD-01,high,fail,payslip: 'M. OLIVERAS' vs identity 'HERACLIO CIPRIANO OLIVERAS'
+case_017,clean,XD-02,high,pass,statement: 'MOLIVERAS HERACLIO CIPRIANO' vs identity 'HERACLIO CIPRIANO OLIVERAS'
+case_017,clean,XD-03,low,pass,Address similarity 100/100
+case_017,clean,XD-04,medium,pass,Net pay 4328.00 credited on 2026-11-30
+case_017,clean,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_017,clean,DI-02,medium,pass,SIRET 67090727861511 valid
+case_017,clean,DI-03,high,pass,IBAN FR7695870281987562548281509 check digits correct
+case_017,clean,DI-04,high,pass,12 operations reconcile the balances
+case_017,clean,DI-05,medium,pass,Both documents within 90 days
+case_017,clean,AML-01,high,pass,No match among 733 listed individuals
+case_017,clean,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_017,clean,AML-03,high,pass,No cash deposits
+case_018,statement_unbalanced,EX-01,high,pass,All required fields were read
+case_018,statement_unbalanced,ID-01,high,pass,Identity document: id_card
+case_018,statement_unbalanced,ID-02,high,pass,Valid until 2033-08-09
+case_018,statement_unbalanced,ID-03,high,fail,"Wrong check digit(s): document_number, composite"
+case_018,statement_unbalanced,ID-04,high,pass,Visual zone and MRZ agree
+case_018,statement_unbalanced,XD-01,high,pass,payslip: 'Mme FILUS Dagmara' vs identity 'DAGMARA FILUS'
+case_018,statement_unbalanced,XD-02,high,pass,statement: 'MME FILUS DAGMARA' vs identity 'DAGMARA FILUS'
+case_018,statement_unbalanced,XD-03,low,pass,Address similarity 97/100
+case_018,statement_unbalanced,XD-04,medium,pass,Net pay 5068.83 credited on 2026-11-29
+case_018,statement_unbalanced,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_018,statement_unbalanced,DI-02,medium,pass,SIRET 10823595334940 valid
+case_018,statement_unbalanced,DI-03,high,pass,IBAN FR7691240641667738536882204 check digits correct
+case_018,statement_unbalanced,DI-04,high,fail,"Opening 498.80 + operations 2714.32 = 3213.12, printed closing balance 3527.12"
+case_018,statement_unbalanced,DI-05,medium,pass,Both documents within 90 days
+case_018,statement_unbalanced,AML-01,high,pass,No match among 733 listed individuals
+case_018,statement_unbalanced,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_018,statement_unbalanced,AML-03,high,pass,No cash deposits
+case_019,clean,EX-01,high,pass,All required fields were read
+case_019,clean,ID-01,high,pass,Identity document: id_card
+case_019,clean,ID-02,high,pass,Valid until 2033-11-23
+case_019,clean,ID-03,high,pass,"TD1 MRZ, all check digits correct"
+case_019,clean,ID-04,high,pass,Visual zone and MRZ agree
+case_019,clean,XD-01,high,pass,payslip: 'Timo SCHOLTZ-RÖHRICHT' vs identity 'TIMO KUNO SCHOLTZ-RÖHRICHT'
+case_019,clean,XD-02,high,pass,statement: 'M SCHOLTZ-RÖHRICHT TIMO KUNO' vs identity 'TIMO KUNO SCHOLTZ-RÖHRICHT'
+case_019,clean,XD-03,low,fail,Address similarity 31/100
+case_019,clean,XD-04,medium,fail,No credit of the net pay 1854.19 on the statement
+case_019,clean,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_019,clean,DI-02,medium,pass,SIRET 03004263471673 valid
+case_019,clean,DI-03,high,pass,IBAN FR7693305637906915221797291 check digits correct
+case_019,clean,DI-04,high,fail,"Opening 2680.71 + operations -3087.27 = -406.56, printed closing balance 3301.82"
+case_019,clean,DI-05,medium,pass,Both documents within 90 days
+case_019,clean,AML-01,high,pass,No match among 733 listed individuals
+case_019,clean,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_019,clean,AML-03,high,pass,No cash deposits
+case_020,clean,EX-01,high,pass,All required fields were read
+case_020,clean,ID-01,high,pass,Identity document: passport
+case_020,clean,ID-02,high,pass,Valid until 2028-12-28
+case_020,clean,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_020,clean,ID-04,high,pass,Visual zone and MRZ agree
+case_020,clean,XD-01,high,pass,payslip: 'ROUX Pierre' vs identity 'PIERRE ROUX'
+case_020,clean,XD-02,high,pass,statement: 'M ROUX PIERRE' vs identity 'PIERRE ROUX'
+case_020,clean,XD-03,low,pass,Address similarity 100/100
+case_020,clean,XD-04,medium,pass,Net pay 4913.27 credited on 2026-11-29
+case_020,clean,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_020,clean,DI-02,medium,pass,SIRET 64366282890928 valid
+case_020,clean,DI-03,high,pass,IBAN FR7696012702513051680536823 check digits correct
+case_020,clean,DI-04,high,pass,12 operations reconcile the balances
+case_020,clean,DI-05,medium,pass,Both documents within 90 days
+case_020,clean,AML-01,high,pass,No match among 733 listed individuals
+case_020,clean,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_020,clean,AML-03,high,pass,No cash deposits
+case_021,clean,EX-01,high,pass,All required fields were read
+case_021,clean,ID-01,high,pass,Identity document: passport
+case_021,clean,ID-02,high,pass,Valid until 2028-01-28
+case_021,clean,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_021,clean,ID-04,high,pass,Visual zone and MRZ agree
+case_021,clean,XD-01,high,pass,payslip: 'Mme PINHEIRO Amélia' vs identity 'AMÉLIA PINHEIRO'
+case_021,clean,XD-02,high,pass,statement: 'MME PINHEIRO AMÉLIA' vs identity 'AMÉLIA PINHEIRO'
+case_021,clean,XD-03,low,pass,Address similarity 100/100
+case_021,clean,XD-04,medium,pass,Net pay 4880.86 credited on 2026-11-30
+case_021,clean,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_021,clean,DI-02,medium,pass,SIRET 46550135110062 valid
+case_021,clean,DI-03,high,pass,IBAN FR7693305142560068012757623 check digits correct
+case_021,clean,DI-04,high,pass,9 operations reconcile the balances
+case_021,clean,DI-05,medium,pass,Both documents within 90 days
+case_021,clean,AML-01,high,pass,No match among 733 listed individuals
+case_021,clean,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_021,clean,AML-03,high,pass,No cash deposits
+case_022,clean,EX-01,high,pass,All required fields were read
+case_022,clean,ID-01,high,pass,Identity document: passport
+case_022,clean,ID-02,high,pass,Valid until 2028-10-31
+case_022,clean,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_022,clean,ID-04,high,pass,Visual zone and MRZ agree
+case_022,clean,XD-01,high,pass,payslip: 'JOURDAN Martine' vs identity 'MARTINE JOURDAN'
+case_022,clean,XD-02,high,pass,statement: 'MME JOURDAN MARTINE' vs identity 'MARTINE JOURDAN'
+case_022,clean,XD-03,low,pass,Address similarity 100/100
+case_022,clean,XD-04,medium,pass,Net pay 3094.23 credited on 2026-11-28
+case_022,clean,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_022,clean,DI-02,medium,pass,SIRET 77604054524688 valid
+case_022,clean,DI-03,high,pass,IBAN FR7691240442723619429335410 check digits correct
+case_022,clean,DI-04,high,pass,8 operations reconcile the balances
+case_022,clean,DI-05,medium,pass,Both documents within 90 days
+case_022,clean,AML-01,high,pass,No match among 733 listed individuals
+case_022,clean,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_022,clean,AML-03,high,pass,No cash deposits
+case_023,high_risk_transfer,EX-01,high,pass,All required fields were read
+case_023,high_risk_transfer,ID-01,high,pass,Identity document: id_card
+case_023,high_risk_transfer,ID-02,high,pass,Valid until 2027-08-22
+case_023,high_risk_transfer,ID-03,high,pass,"TD1 MRZ, all check digits correct"
+case_023,high_risk_transfer,ID-04,high,pass,Visual zone and MRZ agree
+case_023,high_risk_transfer,XD-01,high,pass,payslip: 'Mme METELLA Giovanna' vs identity 'GIOVANNA METELLA'
+case_023,high_risk_transfer,XD-02,high,pass,statement: 'MME METELLA GIOVANNA' vs identity 'GIOVANNA METELLA'
+case_023,high_risk_transfer,XD-03,low,pass,Address similarity 100/100
+case_023,high_risk_transfer,XD-04,medium,pass,Net pay 4720.56 credited on 2026-11-30
+case_023,high_risk_transfer,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_023,high_risk_transfer,DI-02,medium,pass,SIRET 51648078782038 valid
+case_023,high_risk_transfer,DI-03,high,pass,IBAN FR7698810683353977630278453 check digits correct
+case_023,high_risk_transfer,DI-04,high,pass,11 operations reconcile the balances
+case_023,high_risk_transfer,DI-05,medium,pass,Both documents within 90 days
+case_023,high_risk_transfer,AML-01,high,pass,No match among 733 listed individuals
+case_023,high_risk_transfer,AML-02,high,fail,"-2922.36 on 2026-11-05 (LAOS, FATF increased monitoring)"
+case_023,high_risk_transfer,AML-03,high,pass,No cash deposits
+case_024,clean,EX-01,high,pass,All required fields were read
+case_024,clean,ID-01,high,pass,Identity document: passport
+case_024,clean,ID-02,high,pass,Valid until 2028-04-11
+case_024,clean,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_024,clean,ID-04,high,pass,Visual zone and MRZ agree
+case_024,clean,XD-01,high,pass,payslip: 'MIRANDA Sandro' vs identity 'SANDRO SAMUEL MIRANDA'
+case_024,clean,XD-02,high,pass,statement: 'MME MIRANDA SANDRO SAMUEL' vs identity 'SANDRO SAMUEL MIRANDA'
+case_024,clean,XD-03,low,pass,Address similarity 100/100
+case_024,clean,XD-04,medium,pass,Net pay 2019.47 credited on 2026-11-30
+case_024,clean,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_024,clean,DI-02,medium,pass,SIRET 26686922171380 valid
+case_024,clean,DI-03,high,pass,IBAN FR7695870005020889367653141 check digits correct
+case_024,clean,DI-04,high,pass,11 operations reconcile the balances
+case_024,clean,DI-05,medium,pass,Both documents within 90 days
+case_024,clean,AML-01,high,pass,No match among 733 listed individuals
+case_024,clean,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_024,clean,AML-03,high,pass,No cash deposits
+case_025,clean,EX-01,high,pass,All required fields were read
+case_025,clean,ID-01,high,pass,Identity document: passport
+case_025,clean,ID-02,high,pass,Valid until 2035-08-02
+case_025,clean,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_025,clean,ID-04,high,pass,Visual zone and MRZ agree
+case_025,clean,XD-01,high,pass,payslip: 'Mme MIRANDA Caetana' vs identity 'CAETANA YASMIN MIRANDA'
+case_025,clean,XD-02,high,pass,statement: 'MME MIRANDA CAETANA YASMIN' vs identity 'CAETANA YASMIN MIRANDA'
+case_025,clean,XD-03,low,pass,Address similarity 100/100
+case_025,clean,XD-04,medium,pass,Net pay 1863.71 credited on 2026-11-30
+case_025,clean,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_025,clean,DI-02,medium,pass,SIRET 10101954544619 valid
+case_025,clean,DI-03,high,pass,IBAN FR7693305636583275424113226 check digits correct
+case_025,clean,DI-04,high,pass,12 operations reconcile the balances
+case_025,clean,DI-05,medium,pass,Both documents within 90 days
+case_025,clean,AML-01,high,pass,No match among 733 listed individuals
+case_025,clean,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_025,clean,AML-03,high,pass,No cash deposits
+case_026,name_mismatch_payslip,EX-01,high,pass,All required fields were read
+case_026,name_mismatch_payslip,ID-01,high,pass,Identity document: passport
+case_026,name_mismatch_payslip,ID-02,high,pass,Valid until 2029-09-30
+case_026,name_mismatch_payslip,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_026,name_mismatch_payslip,ID-04,high,pass,Visual zone and MRZ agree
+case_026,name_mismatch_payslip,XD-01,high,fail,payslip: 'Manuel Castro' vs identity 'MANUEL ESCAMILLA'
+case_026,name_mismatch_payslip,XD-02,high,pass,statement: 'MME ESCAMILLA MANUEL' vs identity 'MANUEL ESCAMILLA'
+case_026,name_mismatch_payslip,XD-03,low,pass,Address similarity 100/100
+case_026,name_mismatch_payslip,XD-04,medium,pass,Net pay 4298.39 credited on 2026-11-29
+case_026,name_mismatch_payslip,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_026,name_mismatch_payslip,DI-02,medium,pass,SIRET 06942669081439 valid
+case_026,name_mismatch_payslip,DI-03,high,pass,IBAN FR7696012298452693156934202 check digits correct
+case_026,name_mismatch_payslip,DI-04,high,pass,11 operations reconcile the balances
+case_026,name_mismatch_payslip,DI-05,medium,pass,Both documents within 90 days
+case_026,name_mismatch_payslip,AML-01,high,pass,No match among 733 listed individuals
+case_026,name_mismatch_payslip,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_026,name_mismatch_payslip,AML-03,high,pass,No cash deposits
+case_027,expired_id,EX-01,high,pass,All required fields were read
+case_027,expired_id,ID-01,high,pass,Identity document: id_card
+case_027,expired_id,ID-02,high,fail,Expired on 2025-01-06 (onboarding 2026-12-07)
+case_027,expired_id,ID-03,high,pass,"TD1 MRZ, all check digits correct"
+case_027,expired_id,ID-04,high,pass,Visual zone and MRZ agree
+case_027,expired_id,XD-01,high,pass,payslip: 'Mme ZIEGERT Hildburg' vs identity 'HILDBURG ZIEGERT'
+case_027,expired_id,XD-02,high,pass,statement: 'MME ZIEGERT HILDBURG' vs identity 'HILDBURG ZIEGERT'
+case_027,expired_id,XD-03,low,pass,Address similarity 100/100
+case_027,expired_id,XD-04,medium,pass,Net pay 2400.10 credited on 2026-11-30
+case_027,expired_id,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_027,expired_id,DI-02,medium,pass,SIRET 61797855675663 valid
+case_027,expired_id,DI-03,high,pass,IBAN FR7696012223952075965649943 check digits correct
+case_027,expired_id,DI-04,high,pass,10 operations reconcile the balances
+case_027,expired_id,DI-05,medium,pass,Both documents within 90 days
+case_027,expired_id,AML-01,high,pass,No match among 733 listed individuals
+case_027,expired_id,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_027,expired_id,AML-03,high,pass,No cash deposits
+case_028,invalid_iban,EX-01,high,pass,All required fields were read
+case_028,invalid_iban,ID-01,high,pass,Identity document: id_card
+case_028,invalid_iban,ID-02,high,pass,Valid until 2029-10-09
+case_028,invalid_iban,ID-03,high,pass,"TD1 MRZ, all check digits correct"
+case_028,invalid_iban,ID-04,high,pass,Visual zone and MRZ agree
+case_028,invalid_iban,XD-01,high,pass,payslip: 'Mme BALAWENDER Lidia' vs identity 'LIDIA BALAWENDER'
+case_028,invalid_iban,XD-02,high,pass,statement: 'MME BALAWENDER LIDIA' vs identity 'LIDIA BALAWENDER'
+case_028,invalid_iban,XD-03,low,pass,Address similarity 100/100
+case_028,invalid_iban,XD-04,medium,pass,Net pay 1450.23 credited on 2026-11-30
+case_028,invalid_iban,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_028,invalid_iban,DI-02,medium,pass,SIRET 59378736967472 valid
+case_028,invalid_iban,DI-03,high,fail,IBAN FR7695870755567211555184106 check digits wrong
+case_028,invalid_iban,DI-04,high,pass,9 operations reconcile the balances
+case_028,invalid_iban,DI-05,medium,pass,Both documents within 90 days
+case_028,invalid_iban,AML-01,high,pass,No match among 733 listed individuals
+case_028,invalid_iban,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_028,invalid_iban,AML-03,high,pass,No cash deposits
+case_029,clean,EX-01,high,pass,All required fields were read
+case_029,clean,ID-01,high,pass,Identity document: passport
+case_029,clean,ID-02,high,pass,Valid until 2031-03-25
+case_029,clean,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_029,clean,ID-04,high,pass,Visual zone and MRZ agree
+case_029,clean,XD-01,high,pass,payslip: 'MARCHAND Jacques' vs identity 'JACQUES HUGUES MARCHAND'
+case_029,clean,XD-02,high,pass,statement: 'M MARCHAND JACQUES HUGUES' vs identity 'JACQUES HUGUES MARCHAND'
+case_029,clean,XD-03,low,pass,Address similarity 100/100
+case_029,clean,XD-04,medium,pass,Net pay 1359.27 credited on 2026-11-29
+case_029,clean,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_029,clean,DI-02,medium,pass,SIRET 26958359702718 valid
+case_029,clean,DI-03,high,pass,IBAN FR7691240989671791014803267 check digits correct
+case_029,clean,DI-04,high,pass,10 operations reconcile the balances
+case_029,clean,DI-05,medium,pass,Both documents within 90 days
+case_029,clean,AML-01,high,pass,No match among 733 listed individuals
+case_029,clean,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_029,clean,AML-03,high,pass,No cash deposits
+case_030,clean,EX-01,high,pass,All required fields were read
+case_030,clean,ID-01,high,pass,Identity document: passport
+case_030,clean,ID-02,high,pass,Valid until 2028-11-12
+case_030,clean,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_030,clean,ID-04,high,pass,Visual zone and MRZ agree
+case_030,clean,XD-01,high,pass,payslip: 'Mme KURBIEL Janina' vs identity 'JANINA RÓŽA KURBIEL'
+case_030,clean,XD-02,high,pass,statement: 'MME KURBIEL JANINA RÓŽA' vs identity 'JANINA RÓŽA KURBIEL'
+case_030,clean,XD-03,low,pass,Address similarity 100/100
+case_030,clean,XD-04,medium,pass,Net pay 4638.11 credited on 2026-11-29
+case_030,clean,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_030,clean,DI-02,medium,pass,SIRET 98170361438736 valid
+case_030,clean,DI-03,high,pass,IBAN FR7696012046812779166211689 check digits correct
+case_030,clean,DI-04,high,pass,9 operations reconcile the balances
+case_030,clean,DI-05,medium,pass,Both documents within 90 days
+case_030,clean,AML-01,high,pass,No match among 733 listed individuals
+case_030,clean,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_030,clean,AML-03,high,pass,No cash deposits
+case_031,clean,EX-01,high,pass,All required fields were read
+case_031,clean,ID-01,high,pass,Identity document: id_card
+case_031,clean,ID-02,high,pass,Valid until 2033-01-31
+case_031,clean,ID-03,high,pass,"TD1 MRZ, all check digits correct"
+case_031,clean,ID-04,high,pass,Visual zone and MRZ agree
+case_031,clean,XD-01,high,pass,payslip: 'Mme PARIS Capucine' vs identity 'CAPUCINE ANAIS PARIS'
+case_031,clean,XD-02,high,pass,statement: 'MME PARIS CAPUCINE ANAÎS' vs identity 'CAPUCINE ANAIS PARIS'
+case_031,clean,XD-03,low,pass,Address similarity 100/100
+case_031,clean,XD-04,medium,fail,No credit of the net pay 1359.56 on the statement
+case_031,clean,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_031,clean,DI-02,medium,pass,SIRET 21657675126058 valid
+case_031,clean,DI-03,high,pass,IBAN FR7696012660959268902850107 check digits correct
+case_031,clean,DI-04,high,fail,"Opening 3060.02 + operations -2599.52 = 460.50, printed closing balance 3179.62"
+case_031,clean,DI-05,medium,pass,Both documents within 90 days
+case_031,clean,AML-01,high,pass,No match among 733 listed individuals
+case_031,clean,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_031,clean,AML-03,high,pass,No cash deposits
+case_032,clean,EX-01,high,pass,All required fields were read
+case_032,clean,ID-01,high,pass,Identity document: id_card
+case_032,clean,ID-02,high,pass,Valid until 2031-06-09
+case_032,clean,ID-03,high,pass,"TD1 MRZ, all check digits correct"
+case_032,clean,ID-04,high,pass,Visual zone and MRZ agree
+case_032,clean,XD-01,high,pass,payslip: 'Mme BOUCHET Lorraine' vs identity 'LORRAINE BOUCHET'
+case_032,clean,XD-02,high,pass,statement: 'MME BOUCHET LORRAINE' vs identity 'LORRAINE BOUCHET'
+case_032,clean,XD-03,low,pass,Address similarity 100/100
+case_032,clean,XD-04,medium,pass,Net pay 1666.05 credited on 2026-11-30
+case_032,clean,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_032,clean,DI-02,medium,pass,SIRET 18331782505407 valid
+case_032,clean,DI-03,high,pass,IBAN FR7696012426676060788092544 check digits correct
+case_032,clean,DI-04,high,pass,9 operations reconcile the balances
+case_032,clean,DI-05,medium,pass,Both documents within 90 days
+case_032,clean,AML-01,high,pass,No match among 733 listed individuals
+case_032,clean,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_032,clean,AML-03,high,pass,No cash deposits
+case_033,sanctions_hit,EX-01,high,pass,All required fields were read
+case_033,sanctions_hit,ID-01,high,pass,Identity document: id_card
+case_033,sanctions_hit,ID-02,high,pass,Valid until 2033-06-10
+case_033,sanctions_hit,ID-03,high,pass,"TD1 MRZ, all check digits correct"
+case_033,sanctions_hit,ID-04,high,pass,Visual zone and MRZ agree
+case_033,sanctions_hit,XD-01,high,pass,payslip: 'M. SUNG NAM Jang' vs identity 'JANG SUNG NAM'
+case_033,sanctions_hit,XD-02,high,pass,statement: 'M SUNG NAM JANG' vs identity 'JANG SUNG NAM'
+case_033,sanctions_hit,XD-03,low,pass,Address similarity 100/100
+case_033,sanctions_hit,XD-04,medium,pass,Net pay 3393.17 credited on 2026-11-28
+case_033,sanctions_hit,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_033,sanctions_hit,DI-02,medium,pass,SIRET 79749622145900 valid
+case_033,sanctions_hit,DI-03,high,pass,IBAN FR7695870282451438039024844 check digits correct
+case_033,sanctions_hit,DI-04,high,pass,11 operations reconcile the balances
+case_033,sanctions_hit,DI-05,medium,pass,Both documents within 90 days
+case_033,sanctions_hit,AML-01,high,fail,"Potential match: JANG SUNG NAM (KPi.057, DPRK), name score 100, same date of birth"
+case_033,sanctions_hit,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_033,sanctions_hit,AML-03,high,pass,No cash deposits
+case_034,invalid_iban,EX-01,high,pass,All required fields were read
+case_034,invalid_iban,ID-01,high,pass,Identity document: id_card
+case_034,invalid_iban,ID-02,high,pass,Valid until 2030-06-23
+case_034,invalid_iban,ID-03,high,pass,"TD1 MRZ, all check digits correct"
+case_034,invalid_iban,ID-04,high,pass,Visual zone and MRZ agree
+case_034,invalid_iban,XD-01,high,pass,payslip: 'CARNEIRO Samuel' vs identity 'SAMUEL CARNEIRO'
+case_034,invalid_iban,XD-02,high,pass,statement: 'M CARNEIRO SAMUEL' vs identity 'SAMUEL CARNEIRO'
+case_034,invalid_iban,XD-03,low,pass,Address similarity 100/100
+case_034,invalid_iban,XD-04,medium,pass,Net pay 1729.86 credited on 2026-11-29
+case_034,invalid_iban,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_034,invalid_iban,DI-02,medium,pass,SIRET 52225043051978 valid
+case_034,invalid_iban,DI-03,high,fail,IBAN FR7695870564920445499198969 check digits wrong
+case_034,invalid_iban,DI-04,high,pass,11 operations reconcile the balances
+case_034,invalid_iban,DI-05,medium,pass,Both documents within 90 days
+case_034,invalid_iban,AML-01,high,pass,No match among 733 listed individuals
+case_034,invalid_iban,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_034,invalid_iban,AML-03,high,pass,No cash deposits
+case_035,high_risk_transfer,EX-01,high,pass,All required fields were read
+case_035,high_risk_transfer,ID-01,high,pass,Identity document: id_card
+case_035,high_risk_transfer,ID-02,high,pass,Valid until 2035-01-21
+case_035,high_risk_transfer,ID-03,high,pass,"TD1 MRZ, all check digits correct"
+case_035,high_risk_transfer,ID-04,high,fail,document number 0NN6120559 vs MRZ NN6120559
+case_035,high_risk_transfer,XD-01,high,pass,payslip: 'M. CHARLES Frédéric' vs identity 'FRÉDÉRIC CHARLES'
+case_035,high_risk_transfer,XD-02,high,pass,statement: 'M CHARLES FRÉDÉRIC' vs identity 'FRÉDÉRIC CHARLES'
+case_035,high_risk_transfer,XD-03,low,pass,Address similarity 100/100
+case_035,high_risk_transfer,XD-04,medium,pass,Net pay 1660.99 credited on 2026-11-28
+case_035,high_risk_transfer,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_035,high_risk_transfer,DI-02,medium,pass,SIRET 18814433176009 valid
+case_035,high_risk_transfer,DI-03,high,pass,IBAN FR7695870916493493701389824 check digits correct
+case_035,high_risk_transfer,DI-04,high,pass,10 operations reconcile the balances
+case_035,high_risk_transfer,DI-05,medium,pass,Both documents within 90 days
+case_035,high_risk_transfer,AML-01,high,pass,No match among 733 listed individuals
+case_035,high_risk_transfer,AML-02,high,fail,"-657.74 on 2026-11-12 (DPRK, FATF call for action)"
+case_035,high_risk_transfer,AML-03,high,pass,No cash deposits
+case_036,statement_unbalanced,EX-01,high,pass,All required fields were read
+case_036,statement_unbalanced,ID-01,high,pass,Identity document: id_card
+case_036,statement_unbalanced,ID-02,high,pass,Valid until 2027-11-08
+case_036,statement_unbalanced,ID-03,high,pass,"TD1 MRZ, all check digits correct"
+case_036,statement_unbalanced,ID-04,high,pass,Visual zone and MRZ agree
+case_036,statement_unbalanced,XD-01,high,pass,payslip: 'Mme ALLAIN Marie' vs identity 'MARIE ALLAIN'
+case_036,statement_unbalanced,XD-02,high,pass,statement: 'MME ALLAIN MARIE' vs identity 'MARIE ALLAIN'
+case_036,statement_unbalanced,XD-03,low,pass,Address similarity 100/100
+case_036,statement_unbalanced,XD-04,medium,pass,Net pay 2178.73 credited on 2026-11-30
+case_036,statement_unbalanced,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_036,statement_unbalanced,DI-02,medium,pass,SIRET 77210835379994 valid
+case_036,statement_unbalanced,DI-03,high,pass,IBAN FR7691240516513672368385687 check digits correct
+case_036,statement_unbalanced,DI-04,high,fail,"Opening 3000.76 + operations 793.92 = 3794.68, printed closing balance 6170.53"
+case_036,statement_unbalanced,DI-05,medium,pass,Both documents within 90 days
+case_036,statement_unbalanced,AML-01,high,pass,No match among 733 listed individuals
+case_036,statement_unbalanced,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_036,statement_unbalanced,AML-03,high,pass,No cash deposits
+case_037,high_risk_transfer,EX-01,high,pass,All required fields were read
+case_037,high_risk_transfer,ID-01,high,pass,Identity document: id_card
+case_037,high_risk_transfer,ID-02,high,pass,Valid until 2034-06-18
+case_037,high_risk_transfer,ID-03,high,pass,"TD1 MRZ, all check digits correct"
+case_037,high_risk_transfer,ID-04,high,pass,Visual zone and MRZ agree
+case_037,high_risk_transfer,XD-01,high,pass,payslip: 'M. ROUX Antoine' vs identity 'ANTOINE HUGUES ROUX'
+case_037,high_risk_transfer,XD-02,high,pass,statement: 'M ROUX ANTOINE HUGUES' vs identity 'ANTOINE HUGUES ROUX'
+case_037,high_risk_transfer,XD-03,low,pass,Address similarity 100/100
+case_037,high_risk_transfer,XD-04,medium,pass,Net pay 3516.45 credited on 2026-11-30
+case_037,high_risk_transfer,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_037,high_risk_transfer,DI-02,medium,pass,SIRET 80535019619657 valid
+case_037,high_risk_transfer,DI-03,high,pass,IBAN FR7698810579660526364431337 check digits correct
+case_037,high_risk_transfer,DI-04,high,pass,10 operations reconcile the balances
+case_037,high_risk_transfer,DI-05,medium,pass,Both documents within 90 days
+case_037,high_risk_transfer,AML-01,high,pass,No match among 733 listed individuals
+case_037,high_risk_transfer,AML-02,high,fail,"-1619.95 on 2026-11-16 (CAMEROON, FATF increased monitoring)"
+case_037,high_risk_transfer,AML-03,high,pass,No cash deposits
+case_038,clean,EX-01,high,pass,All required fields were read
+case_038,clean,ID-01,high,pass,Identity document: passport
+case_038,clean,ID-02,high,pass,Valid until 2034-09-21
+case_038,clean,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_038,clean,ID-04,high,pass,Visual zone and MRZ agree
+case_038,clean,XD-01,high,pass,payslip: 'MARY Raymond' vs identity 'RAYMOND ADRIEN MARY'
+case_038,clean,XD-02,high,pass,statement: 'M MARY RAYMOND ADRIEN' vs identity 'RAYMOND ADRIEN MARY'
+case_038,clean,XD-03,low,pass,Address similarity 100/100
+case_038,clean,XD-04,medium,pass,Net pay 3540.45 credited on 2026-11-30
+case_038,clean,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_038,clean,DI-02,medium,pass,SIRET 95360661332498 valid
+case_038,clean,DI-03,high,pass,IBAN FR7691240281604848866746314 check digits correct
+case_038,clean,DI-04,high,pass,11 operations reconcile the balances
+case_038,clean,DI-05,medium,pass,Both documents within 90 days
+case_038,clean,AML-01,high,pass,No match among 733 listed individuals
+case_038,clean,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_038,clean,AML-03,high,pass,No cash deposits
+case_039,sanctions_hit,EX-01,high,pass,All required fields were read
+case_039,sanctions_hit,ID-01,high,pass,Identity document: passport
+case_039,sanctions_hit,ID-02,high,pass,Valid until 2032-06-04
+case_039,sanctions_hit,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_039,sanctions_hit,ID-04,high,pass,Visual zone and MRZ agree
+case_039,sanctions_hit,XD-01,high,pass,payslip: 'M. MOUSTFA Djamel' vs identity 'DJAMEL MOUSTFA'
+case_039,sanctions_hit,XD-02,high,pass,statement: 'M MOUSTFA DJAMEL' vs identity 'DJAMEL MOUSTFA'
+case_039,sanctions_hit,XD-03,low,pass,Address similarity 100/100
+case_039,sanctions_hit,XD-04,medium,pass,Net pay 3892.67 credited on 2026-11-29
+case_039,sanctions_hit,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_039,sanctions_hit,DI-02,medium,pass,SIRET 54626857421306 valid
+case_039,sanctions_hit,DI-03,high,pass,IBAN FR7695870475670597344878245 check digits correct
+case_039,sanctions_hit,DI-04,high,pass,10 operations reconcile the balances
+case_039,sanctions_hit,DI-05,medium,pass,Both documents within 90 days
+case_039,sanctions_hit,AML-01,high,fail,"Potential match: DJAMEL MOUSTFA (QDi.129, Al-Qaida), name score 100, same date of birth"
+case_039,sanctions_hit,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_039,sanctions_hit,AML-03,high,pass,No cash deposits
+case_040,clean,EX-01,high,pass,All required fields were read
+case_040,clean,ID-01,high,pass,Identity document: id_card
+case_040,clean,ID-02,high,pass,Valid until 2035-04-27
+case_040,clean,ID-03,high,pass,"TD1 MRZ, all check digits correct"
+case_040,clean,ID-04,high,pass,Visual zone and MRZ agree
+case_040,clean,XD-01,high,pass,payslip: 'Mme WULF Sibille' vs identity 'SIBILLE MONJA WULF'
+case_040,clean,XD-02,high,pass,statement: 'MME WULF SIBILLE MONJA' vs identity 'SIBILLE MONJA WULF'
+case_040,clean,XD-03,low,pass,Address similarity 100/100
+case_040,clean,XD-04,medium,pass,Net pay 2714.83 credited on 2026-11-28
+case_040,clean,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_040,clean,DI-02,medium,pass,SIRET 89322693610950 valid
+case_040,clean,DI-03,high,pass,IBAN FR7693305041664449556000565 check digits correct
+case_040,clean,DI-04,high,pass,10 operations reconcile the balances
+case_040,clean,DI-05,medium,pass,Both documents within 90 days
+case_040,clean,AML-01,high,pass,No match among 733 listed individuals
+case_040,clean,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_040,clean,AML-03,high,pass,No cash deposits
+case_041,cash_deposits,EX-01,high,pass,All required fields were read
+case_041,cash_deposits,ID-01,high,pass,Identity document: passport
+case_041,cash_deposits,ID-02,high,pass,Valid until 2035-03-18
+case_041,cash_deposits,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_041,cash_deposits,ID-04,high,pass,Visual zone and MRZ agree
+case_041,cash_deposits,XD-01,high,pass,payslip: 'Mme BENITO Noelia' vs identity 'NOELIA BENITO'
+case_041,cash_deposits,XD-02,high,pass,statement: 'MME BENITO NOELIA' vs identity 'NOELIA BENITO'
+case_041,cash_deposits,XD-03,low,pass,Address similarity 100/100
+case_041,cash_deposits,XD-04,medium,fail,No credit of the net pay 1774.09 on the statement
+case_041,cash_deposits,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_041,cash_deposits,DI-02,medium,pass,SIRET 80064173059642 valid
+case_041,cash_deposits,DI-03,high,pass,IBAN FR7691240856722390532411657 check digits correct
+case_041,cash_deposits,DI-04,high,fail,"Opening 1225.22 + operations 823.23 = 2048.45, printed closing balance 5596.63"
+case_041,cash_deposits,DI-05,medium,pass,Both documents within 90 days
+case_041,cash_deposits,AML-01,high,pass,No match among 733 listed individuals
+case_041,cash_deposits,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_041,cash_deposits,AML-03,high,fail,"4 cash deposit(s), total 3633.11 = 205% of the monthly net pay"
+case_042,clean,EX-01,high,pass,All required fields were read
+case_042,clean,ID-01,high,pass,Identity document: id_card
+case_042,clean,ID-02,high,pass,Valid until 2034-12-19
+case_042,clean,ID-03,high,fail,"Wrong check digit(s): document_number, composite"
+case_042,clean,ID-04,high,pass,Visual zone and MRZ agree
+case_042,clean,XD-01,high,pass,payslip: 'M. HUBERT Eugène' vs identity 'EUGÈNE HUBERT'
+case_042,clean,XD-02,high,pass,statement: 'M HUBERT EUGÈNE' vs identity 'EUGÈNE HUBERT'
+case_042,clean,XD-03,low,pass,Address similarity 100/100
+case_042,clean,XD-04,medium,pass,Net pay 4158.68 credited on 2026-11-30
+case_042,clean,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_042,clean,DI-02,medium,pass,SIRET 92042046087905 valid
+case_042,clean,DI-03,high,pass,IBAN FR7698810818691123732208719 check digits correct
+case_042,clean,DI-04,high,pass,11 operations reconcile the balances
+case_042,clean,DI-05,medium,pass,Both documents within 90 days
+case_042,clean,AML-01,high,pass,No match among 733 listed individuals
+case_042,clean,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_042,clean,AML-03,high,pass,No cash deposits
+case_043,clean,EX-01,high,pass,All required fields were read
+case_043,clean,ID-01,high,pass,Identity document: id_card
+case_043,clean,ID-02,high,pass,Valid until 2029-04-14
+case_043,clean,ID-03,high,pass,"TD1 MRZ, all check digits correct"
+case_043,clean,ID-04,high,pass,Visual zone and MRZ agree
+case_043,clean,XD-01,high,pass,payslip: 'Mme DELORME Corinne' vs identity 'CORINNE DELORME'
+case_043,clean,XD-02,high,pass,statement: 'MME DELORME CORINNE' vs identity 'CORINNE DELORME'
+case_043,clean,XD-03,low,pass,Address similarity 100/100
+case_043,clean,XD-04,medium,pass,Net pay 1413.34 credited on 2026-11-28
+case_043,clean,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_043,clean,DI-02,medium,pass,SIRET 48612415974381 valid
+case_043,clean,DI-03,high,pass,IBAN FR7696012346609934478229565 check digits correct
+case_043,clean,DI-04,high,pass,11 operations reconcile the balances
+case_043,clean,DI-05,medium,pass,Both documents within 90 days
+case_043,clean,AML-01,high,pass,No match among 733 listed individuals
+case_043,clean,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_043,clean,AML-03,high,pass,No cash deposits
+case_044,mrz_tampered,EX-01,high,pass,All required fields were read
+case_044,mrz_tampered,ID-01,high,pass,Identity document: passport
+case_044,mrz_tampered,ID-02,high,pass,Valid until 2034-04-05
+case_044,mrz_tampered,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_044,mrz_tampered,ID-04,high,fail,birth date 1954-02-18 vs MRZ 1958-08-10
+case_044,mrz_tampered,XD-01,high,pass,payslip: 'M. NOACK Randolf' vs identity 'RANDOLF NOACK'
+case_044,mrz_tampered,XD-02,high,pass,statement: 'M NOACK RANDOLF' vs identity 'RANDOLF NOACK'
+case_044,mrz_tampered,XD-03,low,pass,Address similarity 100/100
+case_044,mrz_tampered,XD-04,medium,pass,Net pay 1642.29 credited on 2026-11-29
+case_044,mrz_tampered,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_044,mrz_tampered,DI-02,medium,pass,SIRET 50934230940545 valid
+case_044,mrz_tampered,DI-03,high,pass,IBAN FR7698810206748370748776412 check digits correct
+case_044,mrz_tampered,DI-04,high,pass,12 operations reconcile the balances
+case_044,mrz_tampered,DI-05,medium,pass,Both documents within 90 days
+case_044,mrz_tampered,AML-01,high,pass,No match among 733 listed individuals
+case_044,mrz_tampered,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_044,mrz_tampered,AML-03,high,pass,No cash deposits
+case_045,payslip_arithmetic,EX-01,high,pass,All required fields were read
+case_045,payslip_arithmetic,ID-01,high,pass,Identity document: passport
+case_045,payslip_arithmetic,ID-02,high,pass,Valid until 2030-08-17
+case_045,payslip_arithmetic,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_045,payslip_arithmetic,ID-04,high,fail,document number 0122822 vs MRZ TM0122822
+case_045,payslip_arithmetic,XD-01,high,pass,payslip: 'M. VAN MIL Aaron' vs identity 'AARON VAN MIL'
+case_045,payslip_arithmetic,XD-02,high,pass,statement: 'M VAN MIL AARON' vs identity 'AARON VAN MIL'
+case_045,payslip_arithmetic,XD-03,low,pass,Address similarity 100/100
+case_045,payslip_arithmetic,XD-04,medium,fail,"Payslip net pay 2607.92, salary credited 2285.01"
+case_045,payslip_arithmetic,DI-01,high,fail,net before tax 2389.01 - tax 104.00 != net paid 2607.92
+case_045,payslip_arithmetic,DI-02,medium,pass,SIRET 14456533082325 valid
+case_045,payslip_arithmetic,DI-03,high,pass,IBAN FR7695870892406129750402427 check digits correct
+case_045,payslip_arithmetic,DI-04,high,pass,10 operations reconcile the balances
+case_045,payslip_arithmetic,DI-05,medium,pass,Both documents within 90 days
+case_045,payslip_arithmetic,AML-01,high,pass,No match among 733 listed individuals
+case_045,payslip_arithmetic,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_045,payslip_arithmetic,AML-03,high,pass,No cash deposits
+case_046,name_mismatch_payslip,EX-01,high,pass,All required fields were read
+case_046,name_mismatch_payslip,ID-01,high,pass,Identity document: passport
+case_046,name_mismatch_payslip,ID-02,high,pass,Valid until 2033-09-21
+case_046,name_mismatch_payslip,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_046,name_mismatch_payslip,ID-04,high,pass,Visual zone and MRZ agree
+case_046,name_mismatch_payslip,XD-01,high,fail,payslip: 'PRUVOST Nicolas' vs identity 'NICOLAS TIMOTHÉE RAYNAUD'
+case_046,name_mismatch_payslip,XD-02,high,pass,statement: 'MME RAYNAUD NICOLAS TIMOTHÉE' vs identity 'NICOLAS TIMOTHÉE RAYNAUD'
+case_046,name_mismatch_payslip,XD-03,low,pass,Address similarity 100/100
+case_046,name_mismatch_payslip,XD-04,medium,pass,Net pay 2027.06 credited on 2026-11-28
+case_046,name_mismatch_payslip,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_046,name_mismatch_payslip,DI-02,medium,pass,SIRET 65426817635310 valid
+case_046,name_mismatch_payslip,DI-03,high,pass,IBAN FR7698810520272685797703530 check digits correct
+case_046,name_mismatch_payslip,DI-04,high,pass,11 operations reconcile the balances
+case_046,name_mismatch_payslip,DI-05,medium,pass,Both documents within 90 days
+case_046,name_mismatch_payslip,AML-01,high,pass,No match among 733 listed individuals
+case_046,name_mismatch_payslip,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_046,name_mismatch_payslip,AML-03,high,pass,No cash deposits
+case_047,invalid_iban,EX-01,high,pass,All required fields were read
+case_047,invalid_iban,ID-01,high,pass,Identity document: passport
+case_047,invalid_iban,ID-02,high,pass,Valid until 2028-09-18
+case_047,invalid_iban,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_047,invalid_iban,ID-04,high,pass,Visual zone and MRZ agree
+case_047,invalid_iban,XD-01,high,pass,payslip: 'Mme BEJM Dorota' vs identity 'DOROTA NELA BEJM'
+case_047,invalid_iban,XD-02,high,pass,statement: 'MME BEJM DOROTA NELA' vs identity 'DOROTA NELA BEJM'
+case_047,invalid_iban,XD-03,low,pass,Address similarity 100/100
+case_047,invalid_iban,XD-04,medium,pass,Net pay 1445.40 credited on 2026-11-30
+case_047,invalid_iban,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_047,invalid_iban,DI-02,medium,pass,SIRET 76134207079415 valid
+case_047,invalid_iban,DI-03,high,fail,IBAN FR7695870454933545343915909 check digits wrong
+case_047,invalid_iban,DI-04,high,pass,10 operations reconcile the balances
+case_047,invalid_iban,DI-05,medium,pass,Both documents within 90 days
+case_047,invalid_iban,AML-01,high,pass,No match among 733 listed individuals
+case_047,invalid_iban,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_047,invalid_iban,AML-03,high,pass,No cash deposits
+case_048,stale_statement,EX-01,high,pass,All required fields were read
+case_048,stale_statement,ID-01,high,pass,Identity document: passport
+case_048,stale_statement,ID-02,high,pass,Valid until 2027-08-31
+case_048,stale_statement,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_048,stale_statement,ID-04,high,pass,Visual zone and MRZ agree
+case_048,stale_statement,XD-01,high,pass,payslip: 'NOGUERA Miguel' vs identity 'MIGUEL NATALIO NOGUERA'
+case_048,stale_statement,XD-02,high,pass,statement: 'MME NOGUERA MIGUEL NATALIO' vs identity 'MIGUEL NATALIO NOGUERA'
+case_048,stale_statement,XD-03,low,pass,Address similarity 100/100
+case_048,stale_statement,XD-04,medium,fail,No credit of the net pay 4122.67 on the statement
+case_048,stale_statement,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_048,stale_statement,DI-02,medium,pass,SIRET 66941553163540 valid
+case_048,stale_statement,DI-03,high,pass,IBAN FR7693305196204696420000418 check digits correct
+case_048,stale_statement,DI-04,high,fail,"Opening 4195.38 + operations -5713.25 = -1517.87, printed closing balance 6127.47"
+case_048,stale_statement,DI-05,medium,fail,statement 160 days old
+case_048,stale_statement,AML-01,high,pass,No match among 733 listed individuals
+case_048,stale_statement,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_048,stale_statement,AML-03,high,pass,No cash deposits
+case_049,payslip_arithmetic,EX-01,high,pass,All required fields were read
+case_049,payslip_arithmetic,ID-01,high,pass,Identity document: passport
+case_049,payslip_arithmetic,ID-02,high,pass,Valid until 2030-02-27
+case_049,payslip_arithmetic,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_049,payslip_arithmetic,ID-04,high,pass,Visual zone and MRZ agree
+case_049,payslip_arithmetic,XD-01,high,pass,payslip: 'SZYMANIUK Oskar' vs identity 'OSKAR KAMIL SZYMANIUK'
+case_049,payslip_arithmetic,XD-02,high,pass,statement: 'M SZYMANIUK OSKAR KAMIL' vs identity 'OSKAR KAMIL SZYMANIUK'
+case_049,payslip_arithmetic,XD-03,low,pass,Address similarity 100/100
+case_049,payslip_arithmetic,XD-04,medium,fail,"Payslip net pay 2035.67, salary credited 1586.87"
+case_049,payslip_arithmetic,DI-01,high,fail,net before tax 1611.94 - tax 25.07 != net paid 2035.67
+case_049,payslip_arithmetic,DI-02,medium,pass,SIRET 37711729642560 valid
+case_049,payslip_arithmetic,DI-03,high,pass,IBAN FR7698810557899134072109849 check digits correct
+case_049,payslip_arithmetic,DI-04,high,pass,11 operations reconcile the balances
+case_049,payslip_arithmetic,DI-05,medium,pass,Both documents within 90 days
+case_049,payslip_arithmetic,AML-01,high,pass,No match among 733 listed individuals
+case_049,payslip_arithmetic,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_049,payslip_arithmetic,AML-03,high,pass,No cash deposits
+case_050,expired_id,EX-01,high,pass,All required fields were read
+case_050,expired_id,ID-01,high,pass,Identity document: id_card
+case_050,expired_id,ID-02,high,fail,Expired on 2025-05-23 (onboarding 2026-12-07)
+case_050,expired_id,ID-03,high,pass,"TD1 MRZ, all check digits correct"
+case_050,expired_id,ID-04,high,pass,Visual zone and MRZ agree
+case_050,expired_id,XD-01,high,pass,payslip: 'GAJDZIK Julian' vs identity 'JULIAN KSAWERY GAJDZIK'
+case_050,expired_id,XD-02,high,pass,statement: 'MME GAJDZIK JULIAN KSAWERY' vs identity 'JULIAN KSAWERY GAJDZIK'
+case_050,expired_id,XD-03,low,pass,Address similarity 100/100
+case_050,expired_id,XD-04,medium,pass,Net pay 3831.69 credited on 2026-11-30
+case_050,expired_id,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_050,expired_id,DI-02,medium,pass,SIRET 01715846083501 valid
+case_050,expired_id,DI-03,high,pass,IBAN FR7696012993803928469611789 check digits correct
+case_050,expired_id,DI-04,high,pass,10 operations reconcile the balances
+case_050,expired_id,DI-05,medium,pass,Both documents within 90 days
+case_050,expired_id,AML-01,high,pass,No match among 733 listed individuals
+case_050,expired_id,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_050,expired_id,AML-03,high,pass,No cash deposits
+case_051,name_mismatch_statement,EX-01,high,pass,All required fields were read
+case_051,name_mismatch_statement,ID-01,high,pass,Identity document: id_card
+case_051,name_mismatch_statement,ID-02,high,pass,Valid until 2032-03-23
+case_051,name_mismatch_statement,ID-03,high,fail,"Wrong check digit(s): document_number, composite"
+case_051,name_mismatch_statement,ID-04,high,pass,Visual zone and MRZ agree
+case_051,name_mismatch_statement,XD-01,high,pass,payslip: 'Mme GRONDIN Pénélope' vs identity 'PÉNÉLOPE GRONDIN'
+case_051,name_mismatch_statement,XD-02,high,fail,statement: 'MME SCHAAF NICOLE PAULA' vs identity 'PÉNÉLOPE GRONDIN'
+case_051,name_mismatch_statement,XD-03,low,pass,Address similarity 100/100
+case_051,name_mismatch_statement,XD-04,medium,pass,Net pay 4226.72 credited on 2026-11-30
+case_051,name_mismatch_statement,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_051,name_mismatch_statement,DI-02,medium,pass,SIRET 41546827182554 valid
+case_051,name_mismatch_statement,DI-03,high,pass,IBAN FR7695870132356323894290612 check digits correct
+case_051,name_mismatch_statement,DI-04,high,pass,10 operations reconcile the balances
+case_051,name_mismatch_statement,DI-05,medium,pass,Both documents within 90 days
+case_051,name_mismatch_statement,AML-01,high,pass,No match among 733 listed individuals
+case_051,name_mismatch_statement,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_051,name_mismatch_statement,AML-03,high,pass,No cash deposits
+case_052,salary_mismatch,EX-01,high,pass,All required fields were read
+case_052,salary_mismatch,ID-01,high,pass,Identity document: passport
+case_052,salary_mismatch,ID-02,high,pass,Valid until 2030-02-06
+case_052,salary_mismatch,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_052,salary_mismatch,ID-04,high,pass,Visual zone and MRZ agree
+case_052,salary_mismatch,XD-01,high,pass,payslip: 'Mme DANIEL Colette' vs identity 'COLETTE NICOLE DANIEL'
+case_052,salary_mismatch,XD-02,high,pass,statement: 'MME DANIEL COLETTE NICOLE' vs identity 'COLETTE NICOLE DANIEL'
+case_052,salary_mismatch,XD-03,low,pass,Address similarity 100/100
+case_052,salary_mismatch,XD-04,medium,fail,"Payslip net pay 2353.70, salary credited 1648.20"
+case_052,salary_mismatch,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_052,salary_mismatch,DI-02,medium,pass,SIRET 02654324951559 valid
+case_052,salary_mismatch,DI-03,high,pass,IBAN FR7695870034504090730266604 check digits correct
+case_052,salary_mismatch,DI-04,high,pass,9 operations reconcile the balances
+case_052,salary_mismatch,DI-05,medium,pass,Both documents within 90 days
+case_052,salary_mismatch,AML-01,high,pass,No match among 733 listed individuals
+case_052,salary_mismatch,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_052,salary_mismatch,AML-03,high,pass,No cash deposits
+case_053,payslip_arithmetic,EX-01,high,pass,All required fields were read
+case_053,payslip_arithmetic,ID-01,high,pass,Identity document: passport
+case_053,payslip_arithmetic,ID-02,high,pass,Valid until 2030-12-15
+case_053,payslip_arithmetic,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_053,payslip_arithmetic,ID-04,high,pass,Visual zone and MRZ agree
+case_053,payslip_arithmetic,XD-01,high,pass,payslip: 'Mme Adler-Schmiedecke Ines' vs identity 'INES EDITHA ADLER-SCHMIEDECKE'
+case_053,payslip_arithmetic,XD-02,high,pass,statement: 'MME ADLER-SCHMIEDECKE INES EDITHA' vs identity 'INES EDITHA ADLER-SCHMIEDECKE'
+case_053,payslip_arithmetic,XD-03,low,pass,Address similarity 100/100
+case_053,payslip_arithmetic,XD-04,medium,fail,"Payslip net pay 3703.65, salary credited 3317.99"
+case_053,payslip_arithmetic,DI-01,high,fail,net before tax 3468.96 - tax 150.97 != net paid 3703.65
+case_053,payslip_arithmetic,DI-02,medium,pass,SIRET 50299335517766 valid
+case_053,payslip_arithmetic,DI-03,high,pass,IBAN FR7691240491016374193918891 check digits correct
+case_053,payslip_arithmetic,DI-04,high,pass,13 operations reconcile the balances
+case_053,payslip_arithmetic,DI-05,medium,pass,Both documents within 90 days
+case_053,payslip_arithmetic,AML-01,high,pass,No match among 733 listed individuals
+case_053,payslip_arithmetic,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_053,payslip_arithmetic,AML-03,high,pass,No cash deposits
+case_054,clean,EX-01,high,pass,All required fields were read
+case_054,clean,ID-01,high,pass,Identity document: passport
+case_054,clean,ID-02,high,pass,Valid until 2035-07-03
+case_054,clean,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_054,clean,ID-04,high,pass,Visual zone and MRZ agree
+case_054,clean,XD-01,high,pass,payslip: 'Mme PiNHO Melissa' vs identity 'MELISSA PINHO'
+case_054,clean,XD-02,high,pass,statement: 'MME PINHO MELISSA' vs identity 'MELISSA PINHO'
+case_054,clean,XD-03,low,pass,Address similarity 100/100
+case_054,clean,XD-04,medium,pass,Net pay 1686.55 credited on 2026-11-30
+case_054,clean,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_054,clean,DI-02,medium,pass,SIRET 96013404757658 valid
+case_054,clean,DI-03,high,pass,IBAN FR7696012418459460473117962 check digits correct
+case_054,clean,DI-04,high,pass,11 operations reconcile the balances
+case_054,clean,DI-05,medium,pass,Both documents within 90 days
+case_054,clean,AML-01,high,pass,No match among 733 listed individuals
+case_054,clean,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_054,clean,AML-03,high,pass,No cash deposits
+case_055,clean,EX-01,high,pass,All required fields were read
+case_055,clean,ID-01,high,pass,Identity document: passport
+case_055,clean,ID-02,high,pass,Valid until 2035-06-21
+case_055,clean,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_055,clean,ID-04,high,pass,Visual zone and MRZ agree
+case_055,clean,XD-01,high,pass,payslip: 'Mme PRÉVOST Stéphanie' vs identity 'STÉPHANIE ADÈLE PRÉVOST'
+case_055,clean,XD-02,high,pass,statement: 'MME PRÉVOST STÉPHANIE ADÈLE' vs identity 'STÉPHANIE ADÈLE PRÉVOST'
+case_055,clean,XD-03,low,pass,Address similarity 100/100
+case_055,clean,XD-04,medium,pass,Net pay 1640.88 credited on 2026-11-30
+case_055,clean,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_055,clean,DI-02,medium,pass,SIRET 78530427072098 valid
+case_055,clean,DI-03,high,pass,IBAN FR7691240735127356491790070 check digits correct
+case_055,clean,DI-04,high,pass,13 operations reconcile the balances
+case_055,clean,DI-05,medium,pass,Both documents within 90 days
+case_055,clean,AML-01,high,pass,No match among 733 listed individuals
+case_055,clean,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_055,clean,AML-03,high,pass,No cash deposits
+case_056,salary_mismatch,EX-01,high,pass,All required fields were read
+case_056,salary_mismatch,ID-01,high,pass,Identity document: passport
+case_056,salary_mismatch,ID-02,high,pass,Valid until 2028-09-24
+case_056,salary_mismatch,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_056,salary_mismatch,ID-04,high,pass,Visual zone and MRZ agree
+case_056,salary_mismatch,XD-01,high,pass,payslip: 'Mme COHEN Marianne' vs identity 'MARIANNE COHEN'
+case_056,salary_mismatch,XD-02,high,pass,statement: 'MME COHEN MARIANNE' vs identity 'MARIANNE COHEN'
+case_056,salary_mismatch,XD-03,low,pass,Address similarity 100/100
+case_056,salary_mismatch,XD-04,medium,fail,"Payslip net pay 2862.00, salary credited 1936.12"
+case_056,salary_mismatch,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_056,salary_mismatch,DI-02,medium,pass,SIRET 11551262694655 valid
+case_056,salary_mismatch,DI-03,high,pass,IBAN FR7696012905575066072139690 check digits correct
+case_056,salary_mismatch,DI-04,high,pass,7 operations reconcile the balances
+case_056,salary_mismatch,DI-05,medium,pass,Both documents within 90 days
+case_056,salary_mismatch,AML-01,high,pass,No match among 733 listed individuals
+case_056,salary_mismatch,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_056,salary_mismatch,AML-03,high,pass,No cash deposits
+case_057,sanctions_hit,EX-01,high,pass,All required fields were read
+case_057,sanctions_hit,ID-01,high,pass,Identity document: passport
+case_057,sanctions_hit,ID-02,high,pass,Valid until 2032-04-24
+case_057,sanctions_hit,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_057,sanctions_hit,ID-04,high,pass,Visual zone and MRZ agree
+case_057,sanctions_hit,XD-01,high,pass,payslip: 'Mme RUNIGA Jean-Marie' vs identity 'JEAN-MARIE LUGERERO RUNIGA'
+case_057,sanctions_hit,XD-02,high,pass,statement: 'MME RUNIGA JEAN-MARIE LUGERERO' vs identity 'JEAN-MARIE LUGERERO RUNIGA'
+case_057,sanctions_hit,XD-03,low,pass,Address similarity 100/100
+case_057,sanctions_hit,XD-04,medium,pass,Net pay 3018.69 credited on 2026-11-30
+case_057,sanctions_hit,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_057,sanctions_hit,DI-02,medium,pass,SIRET 16487287190053 valid
+case_057,sanctions_hit,DI-03,high,pass,IBAN FR7696012330523710109653938 check digits correct
+case_057,sanctions_hit,DI-04,high,pass,12 operations reconcile the balances
+case_057,sanctions_hit,DI-05,medium,pass,Both documents within 90 days
+case_057,sanctions_hit,AML-01,high,fail,"Potential match: JEAN-MARIE LUGERERO RUNIGA (CDi.028, DRC), name score 100, same date of birth"
+case_057,sanctions_hit,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_057,sanctions_hit,AML-03,high,pass,No cash deposits
+case_058,name_mismatch_payslip,EX-01,high,pass,All required fields were read
+case_058,name_mismatch_payslip,ID-01,high,pass,Identity document: id_card
+case_058,name_mismatch_payslip,ID-02,high,pass,Valid until 2031-04-15
+case_058,name_mismatch_payslip,ID-03,high,pass,"TD1 MRZ, all check digits correct"
+case_058,name_mismatch_payslip,ID-04,high,pass,Visual zone and MRZ agree
+case_058,name_mismatch_payslip,XD-01,high,fail,payslip: 'Mme DE GRUSON Merle' vs identity 'VAN MALSEN MERLE VAN KUIJC'
+case_058,name_mismatch_payslip,XD-02,high,pass,statement: 'MME VAN KUIJC VAN MALSEN MERLE' vs identity 'VAN MALSEN MERLE VAN KUIJC'
+case_058,name_mismatch_payslip,XD-03,low,pass,Address similarity 100/100
+case_058,name_mismatch_payslip,XD-04,medium,pass,Net pay 3023.45 credited on 2026-11-30
+case_058,name_mismatch_payslip,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_058,name_mismatch_payslip,DI-02,medium,pass,SIRET 16108958678115 valid
+case_058,name_mismatch_payslip,DI-03,high,pass,IBAN FR7691240948998924825952948 check digits correct
+case_058,name_mismatch_payslip,DI-04,high,pass,10 operations reconcile the balances
+case_058,name_mismatch_payslip,DI-05,medium,pass,Both documents within 90 days
+case_058,name_mismatch_payslip,AML-01,high,pass,No match among 733 listed individuals
+case_058,name_mismatch_payslip,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_058,name_mismatch_payslip,AML-03,high,pass,No cash deposits
+case_059,clean,EX-01,high,pass,All required fields were read
+case_059,clean,ID-01,high,pass,Identity document: id_card
+case_059,clean,ID-02,high,pass,Valid until 2028-08-22
+case_059,clean,ID-03,high,pass,"TD1 MRZ, all check digits correct"
+case_059,clean,ID-04,high,fail,document number IDUT0DK0423616 vs MRZ DK0423616
+case_059,clean,XD-01,high,pass,payslip: 'SANTOS Samuel' vs identity 'SAMUEL SANTOS'
+case_059,clean,XD-02,high,pass,statement: 'M SANTOS SAMUEL' vs identity 'SAMUEL SANTOS'
+case_059,clean,XD-03,low,pass,Address similarity 100/100
+case_059,clean,XD-04,medium,pass,Net pay 2803.52 credited on 2026-11-28
+case_059,clean,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_059,clean,DI-02,medium,pass,SIRET 82247407818010 valid
+case_059,clean,DI-03,high,pass,IBAN FR7698810333592478256956792 check digits correct
+case_059,clean,DI-04,high,pass,10 operations reconcile the balances
+case_059,clean,DI-05,medium,pass,Both documents within 90 days
+case_059,clean,AML-01,high,pass,No match among 733 listed individuals
+case_059,clean,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_059,clean,AML-03,high,pass,No cash deposits
+case_060,clean,EX-01,high,pass,All required fields were read
+case_060,clean,ID-01,high,pass,Identity document: passport
+case_060,clean,ID-02,high,pass,Valid until 2034-08-22
+case_060,clean,ID-03,high,pass,"TD3 MRZ, all check digits correct"
+case_060,clean,ID-04,high,pass,Visual zone and MRZ agree
+case_060,clean,XD-01,high,pass,payslip: 'M. SPRONG Stef' vs identity 'STEF CHRIS SPRONG'
+case_060,clean,XD-02,high,pass,statement: 'MME SPRONG STEF CHRIS' vs identity 'STEF CHRIS SPRONG'
+case_060,clean,XD-03,low,pass,Address similarity 100/100
+case_060,clean,XD-04,medium,pass,Net pay 4126.80 credited on 2026-11-29
+case_060,clean,DI-01,high,pass,"Gross, contributions, tax and net paid add up"
+case_060,clean,DI-02,medium,pass,SIRET 01258348085104 valid
+case_060,clean,DI-03,high,pass,IBAN FR7698810172535026065163688 check digits correct
+case_060,clean,DI-04,high,pass,12 operations reconcile the balances
+case_060,clean,DI-05,medium,pass,Both documents within 90 days
+case_060,clean,AML-01,high,pass,No match among 733 listed individuals
+case_060,clean,AML-02,high,pass,No operation names a FATF-listed jurisdiction
+case_060,clean,AML-03,high,pass,No cash deposits

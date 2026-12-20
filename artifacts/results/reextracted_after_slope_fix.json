@@ -1,0 +1,30 @@
+{
+ "reason": "OCR rows grouped along the page slope (ocr.page_slope); these documents' text changed and were extracted again",
+ "documents": [
+  "midv_photo_alb_id_30",
+  "midv_photo_aze_passport_10",
+  "midv_photo_aze_passport_30",
+  "midv_photo_lva_passport_30",
+  "midv_photo_srb_passport_30",
+  "case_003_payslip",
+  "case_007_payslip",
+  "case_018_payslip",
+  "case_023_payslip",
+  "case_028_payslip",
+  "case_029_payslip",
+  "case_031_payslip",
+  "case_033_payslip",
+  "case_040_payslip",
+  "case_044_payslip",
+  "case_055_payslip",
+  "case_056_payslip",
+  "case_060_payslip",
+  "case_004_bank_statement",
+  "case_008_bank_statement",
+  "case_009_bank_statement",
+  "case_012_bank_statement",
+  "case_013_bank_statement",
+  "case_016_bank_statement",
+  "case_022_bank_statement"
+ ]
+}

@@ -1,0 +1,132 @@
+# KYC rules applied by the agent, each with its public source.
+#
+# severity: high / medium -> a failure (or a check that cannot be run) sends the case to a human
+#           low           -> recorded in the audit trail, does not route the case on its own
+#
+# Sources (all public):
+#   FATF       The FATF Recommendations (2012, updated), www.fatf-gafi.org
+#   AMLD4      Directive (EU) 2015/849, as amended by Directive (EU) 2018/843 (AMLD5)
+#   AMLR       Regulation (EU) 2024/1624, applicable from 10 July 2027
+#   EBA-RF     EBA Guidelines on ML/TF risk factors, EBA/GL/2021/02 (2021)
+#   EBA-RCO    EBA Guidelines on the use of remote customer onboarding solutions, EBA/GL/2022/15 (2022)
+#   CMF        French Monetary and Financial Code (Code monétaire et financier)
+#   ICAO       ICAO Doc 9303, Machine Readable Travel Documents, 8th edition (2021)
+#   ISO 13616  International Bank Account Number (IBAN), check digits ISO 7064 MOD 97-10
+#   INSEE      SIREN / SIRET identifiers of French companies and establishments (Luhn key)
+
+rules:
+  EX-01:
+    title: Every required field could be read
+    severity: high
+    sources:
+      - "FATF R.10: where CDD cannot be completed, do not open the account and consider a suspicious transaction report"
+      - "AMLD4 Art. 14(4)"
+
+  ID-01:
+    title: An identity document (passport or identity card) is provided
+    severity: high
+    sources:
+      - "FATF R.10(a): verify identity using reliable, independent source documents"
+      - "AMLD4 Art. 13(1)(a); AMLR Art. 22(6): verification with an identity document, passport or equivalent"
+      - "CMF Art. L. 561-5 and R. 561-5-1: an official identity document bearing a photograph"
+
+  ID-02:
+    title: The identity document is valid on the onboarding date
+    severity: high
+    sources:
+      - "CMF Art. R. 561-5-1: official document in force (en cours de validité)"
+      - "EBA-RCO: the identity document must be valid and authentic"
+
+  ID-03:
+    title: The machine-readable zone's check digits are correct
+    severity: high
+    sources:
+      - "ICAO Doc 9303 Part 3, section 4.9 (check digits); Parts 4-5 (TD3 and TD1 layouts)"
+      - "EBA-RCO: checks of the authenticity and integrity of the identity document"
+
+  ID-04:
+    title: The printed fields match the machine-readable zone
+    severity: high
+    sources:
+      - "ICAO Doc 9303 Part 3: the MRZ repeats the data of the visual inspection zone"
+      - "EBA-RCO: checks of the authenticity and integrity of the identity document"
+
+  XD-01:
+    title: The payslip is in the name of the identified customer
+    severity: high
+    sources:
+      - "FATF R.10(a) and (c): identify the customer; understand the purpose of the relationship"
+      - "EBA-RF: inconsistent information from the customer is a risk factor"
+
+  XD-02:
+    title: The bank statement's account holder is the identified customer
+    severity: high
+    sources:
+      - "FATF R.10(a)"
+      - "EBA-RF: inconsistent information from the customer is a risk factor"
+
+  XD-03:
+    title: The payslip and the bank statement show the same address
+    severity: low
+    sources:
+      - "AMLR Art. 22(1): usual place of residence is part of the identification data"
+
+  XD-04:
+    title: The salary credited on the statement matches the payslip's net pay
+    severity: medium
+    sources:
+      - "FATF R.10(d): ongoing due diligence, transactions consistent with the customer's profile"
+      - "EBA-RF: source of funds; transactions inconsistent with known income"
+
+  DI-01:
+    title: The payslip's amounts add up (gross - contributions - tax = net paid)
+    severity: high
+    sources:
+      - "EBA-RCO: integrity of the documents provided"
+      - "French payslip format: Code du travail Art. R. 3243-1 (net before tax, tax withheld, net paid)"
+
+  DI-02:
+    title: The employer's SIRET number is well formed (Luhn key)
+    severity: medium
+    sources:
+      - "INSEE: SIREN and SIRET numbers carry a Luhn check digit"
+
+  DI-03:
+    title: The IBAN's check digits are correct
+    severity: high
+    sources:
+      - "ISO 13616-1; ISO 7064 MOD 97-10"
+
+  DI-04:
+    title: The statement balances (opening balance + operations = closing balance)
+    severity: high
+    sources:
+      - "EBA-RCO: integrity of the documents provided"
+
+  DI-05:
+    title: The payslip and the statement are recent (end of period within 90 days)
+    severity: medium
+    sources:
+      - "FATF R.10 and AMLD4 Art. 14(5): CDD information kept up to date"
+      - "Common practice for supporting documents: less than three months old"
+
+  AML-01:
+    title: The customer's name does not match the UN Security Council consolidated sanctions list
+    severity: high
+    sources:
+      - "FATF R.6 and R.7: targeted financial sanctions (UNSC consolidated list)"
+      - "A potential match is never cleared automatically: it goes to a human with the list entry"
+
+  AML-02:
+    title: No transfers with high-risk jurisdictions
+    severity: high
+    sources:
+      - "FATF R.19: higher-risk countries; FATF lists of 30 October 2026"
+      - "AMLD4 Art. 18a: enhanced due diligence for high-risk third countries"
+
+  AML-03:
+    title: Cash deposits are consistent with the declared income
+    severity: high
+    sources:
+      - "EBA-RF: cash-intensive activity; transactions inconsistent with known income"
+      - "FATF R.20: report suspicious transactions; AMLR Art. 80: EUR 10,000 limit for cash payments"

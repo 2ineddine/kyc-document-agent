@@ -1,0 +1,61 @@
+case_id,anomaly,expected_rules,referred,caught,failed_rules,oracle_referred,oracle_caught,oracle_failed_rules,seconds,briefing,briefing_by,briefing_seconds,briefing_other_rules,qualities
+case_001,stale_statement,DI-05,True,True,DI-05,True,True,DI-05,190.4,"The KYC check failed because the bank statement is 129 days old, outside the required 90-day recency period for the payslip and statement alignment.",llm:ministral-3:3b,190.1,,clean clean clean
+case_002,stale_statement,DI-05,True,True,DI-05,True,True,DI-05,143.8,"The KYC check failed because the bank statement is 160 days old, exceeding the 90-day requirement for recent documents.",llm:ministral-3:3b,143.4,,scan photo scan
+case_003,clean,,False,False,,False,False,,0.3,,,,,scan photo scan
+case_004,mrz_tampered,ID-03 ID-04,True,True,ID-03,True,True,ID-03,125.9,The machine-readable zone's check digits on the ID card (document_number: DH0311895) failed validation.,llm:ministral-3:3b,125.6,,clean scan photo
+case_005,cash_deposits,AML-03,True,True,AML-03,True,True,AML-03,130.3,The customer’s cash deposits of 4094.66 exceed their monthly net pay of 2487.77 by 165%.,llm:ministral-3:3b,130.0,,scan clean clean
+case_006,clean,,False,False,,False,False,,0.2,,,,,scan clean clean
+case_007,name_mismatch_statement,XD-02,True,True,XD-02,True,True,XD-02,154.6,The bank statement’s account holder does not match the customer’s identity as recorded in the KYC system.,llm:ministral-3:3b,154.2,,clean scan scan
+case_008,salary_mismatch,XD-04,True,True,DI-04 XD-04,True,True,XD-04,249.0,"The bank statement failed to reflect the net pay of 2335.13 credited on the payslip, and the statement did not balance with the provided operations.",llm:ministral-3:3b,248.5,,clean scan scan
+case_009,name_mismatch_statement,XD-02,True,True,XD-02,True,True,XD-02,137.2,The bank statement’s account holder does not match the customer’s identity as recorded in the KYC system.,llm:ministral-3:3b,136.6,,scan clean photo
+case_010,clean,,True,False,ID-04,False,False,,136.8,"The check failed because the surname printed on the document does not match the surname encoded in the machine-readable zone (MRZ), showing 'MATÍAS' vs 'ESPAÑOL'.",llm:ministral-3:3b,136.3,,scan clean clean
+case_011,statement_unbalanced,DI-04,True,True,DI-04,True,True,DI-04,221.8,"The bank statement failed to balance, showing a discrepancy between the calculated total of 3708.75 and the printed closing balance of 4213.30.",llm:ministral-3:3b,221.1,,clean photo scan
+case_012,mrz_tampered,ID-03 ID-04,True,True,ID-03,True,True,ID-03,114.2,The machine-readable zone's check digits on the check failed validation for the document number JR7747967.,llm:ministral-3:3b,113.3,,clean clean photo
+case_013,clean,,False,False,,False,False,,0.2,,,,,clean scan scan
+case_014,clean,,True,False,DI-04,False,False,,205.3,The bank statement for the period 2026-11-01 to 2026-11-30 failed the DI-04 rule because the calculated balance (1428.73 + 1677.71) does not match the printed closing balance of 2706.44.,llm:ministral-3:3b,204.5,,scan clean clean
+case_015,cash_deposits,AML-03,True,True,AML-03 DI-04 XD-04,True,True,AML-03,265.9,"The bank statement failed to match the net pay on the payslip, the statement did not balance, and cash deposits exceeded the declared monthly income.",llm:ministral-3:3b,265.3,,clean photo clean
+case_016,expired_id,ID-02,True,True,ID-02,True,True,ID-02,179.9,"The identity document expired on 2025-07-20, but the onboarding date was 2026-12-07.",llm:ministral-3:3b,179.1,,clean clean scan
+case_017,clean,,True,False,XD-01,False,False,,131.3,The check failed because the payslip was issued under the name 'M. OLIVERAS' instead of the customer's full identity 'HERACLIO CIPRIANO OLIVERAS'.,llm:ministral-3:3b,130.2,,scan clean clean
+case_018,statement_unbalanced,DI-04,True,True,DI-04 ID-03,True,True,DI-04,107.1,"The checks failed on the machine-readable zone check digits and the bank statement balance, with discrepancies in the printed closing balance and operations total.",llm:ministral-3:3b,106.7,,scan scan clean
+case_019,clean,,True,False,DI-04 XD-04,False,False,,152.0,"The bank statement failed to reflect the net pay of 1854.19 credited on the payslip, and the statement did not balance with the provided operations.",llm:ministral-3:3b,151.9,,clean scan photo
+case_020,clean,,False,False,,False,False,,0.2,,,,,scan scan clean
+case_021,clean,,False,False,,False,False,,0.1,,,,,clean photo photo
+case_022,clean,,False,False,,False,False,,0.2,,,,,scan clean photo
+case_023,high_risk_transfer,AML-02,True,True,AML-02,True,True,AML-02,116.7,"The customer has a transfer of -2922.36 to LAOS on 2026-11-05, which is flagged as high-risk under FATF monitoring for that jurisdiction.",llm:ministral-3:3b,116.5,,photo scan clean
+case_024,clean,,False,False,,False,False,,0.1,,,,,clean scan scan
+case_025,clean,,False,False,,False,False,,0.1,,,,,clean photo clean
+case_026,name_mismatch_payslip,XD-01,True,True,XD-01,True,True,XD-01,123.8,The KYC check failed because the payslip was issued under the name 'Manuel Castro' while the customer’s identity document shows 'Manuel Escamilla'.,llm:ministral-3:3b,123.7,,scan clean clean
+case_027,expired_id,ID-02,True,True,ID-02,True,True,ID-02,110.3,"The identity document expired on January 6, 2025, but the onboarding date was December 7, 2026.",llm:ministral-3:3b,110.0,,photo clean clean
+case_028,invalid_iban,DI-03,True,True,DI-03,True,True,DI-03,169.9,The IBAN FR7695870755567211555184106 failed the check for correct check digits.,llm:ministral-3:3b,169.1,,scan scan scan
+case_029,clean,,False,False,,False,False,,0.6,,,,,clean scan photo
+case_030,clean,,False,False,,False,False,,0.4,,,,,scan clean photo
+case_031,clean,,True,False,DI-04 XD-04,False,False,,226.7,"The checks failed to verify that the net pay of 1359.56 from the payslip matches the credited amount on the bank statement, and the bank statement did not balance with the provided operations.",llm:ministral-3:3b,225.0,,clean scan photo
+case_032,clean,,False,False,,False,False,,0.2,,,,,clean clean clean
+case_033,sanctions_hit,AML-01,True,True,AML-01,True,True,AML-01,133.9,"The customer’s name does not match the UN Security Council consolidated sanctions list was flagged due to a potential match with JANG SUNG NAM (KPi.057, DPRK) with a name score of 100 and matching birth date.",llm:ministral-3:3b,133.5,,clean photo photo
+case_034,invalid_iban,DI-03,True,True,DI-03,True,True,DI-03,103.7,The IBAN check digits for the account FR7695870564920445499198969 failed validation.,llm:ministral-3:3b,103.4,,clean clean scan
+case_035,high_risk_transfer,AML-02,True,True,AML-02 ID-04,True,True,AML-02,132.8,The checks failed on document number mismatch in the printed vs. machine-readable zone and a high-risk jurisdiction transfer of -657.74 on 2026-11-12.,llm:ministral-3:3b,132.7,,photo scan scan
+case_036,statement_unbalanced,DI-04,True,True,DI-04,True,True,DI-04,103.3,"The bank statement for Marie ALLAIN failed to balance, showing a discrepancy between the calculated total of 3794.68 and the printed closing balance of 6170.53.",llm:ministral-3:3b,103.1,,photo scan photo
+case_037,high_risk_transfer,AML-02,True,True,AML-02,True,True,AML-02,103.0,"The customer has a debit of -1619.95 on 2026-11-16 to Cameroon, which is flagged as a high-risk jurisdiction under FATF increased monitoring.",llm:ministral-3:3b,102.8,,scan scan scan
+case_038,clean,,False,False,,False,False,,0.2,,,,,scan clean photo
+case_039,sanctions_hit,AML-01,True,True,AML-01,True,True,AML-01,110.5,"The check failed because the customer’s name DJAMEL MOUSTFA matches a potential sanction list entry with a score of 100, despite the customer’s birth date matching the document’s date of birth.",llm:ministral-3:3b,110.3,,photo clean clean
+case_040,clean,,False,False,,False,False,,0.1,,,,,scan scan photo
+case_041,cash_deposits,AML-03,True,True,AML-03 DI-04 XD-04,True,True,AML-03,184.8,"The checks failed to verify salary matching on the payslip, statement balance consistency, and cash deposits exceeding declared income.",llm:ministral-3:3b,184.6,,scan clean scan
+case_042,clean,,True,False,ID-03,False,False,,89.7,The machine-readable zone's check digits on the check are incorrect for document number LS8979486.,llm:ministral-3:3b,89.5,,scan clean clean
+case_043,clean,,False,False,,False,False,,0.2,,,,,clean scan clean
+case_044,mrz_tampered,ID-03 ID-04,True,True,ID-04,True,True,ID-04,105.4,The check failed because the printed birth date (1954-02-18) does not match the machine-readable zone (MRZ) birth date (1958-08-10).,llm:ministral-3:3b,105.2,,clean photo photo
+case_045,payslip_arithmetic,DI-01,True,True,DI-01 ID-04 XD-04,True,True,DI-01 XD-04,182.1,"The checks failed to verify the printed check number against the machine-readable zone, the salary credited on the bank statement did not match the payslip’s net pay, and the payslip’s net pay did not correctly reconcile with its gross pay, contributions, and tax deductions.",llm:ministral-3:3b,181.7,,scan clean photo
+case_046,name_mismatch_payslip,XD-01,True,True,XD-01,True,True,XD-01,125.5,The KYC check failed because the payslip was issued under the name 'PRUVOST Nicolas' while the customer’s identity document shows 'NICOLAS TIMOTHÉE RAYNAUD'.,llm:ministral-3:3b,125.3,,clean scan scan
+case_047,invalid_iban,DI-03,True,True,DI-03,True,True,DI-03,94.2,The IBAN check digits for the account FR7695870454933545343915909 failed validation.,llm:ministral-3:3b,94.0,,clean photo scan
+case_048,stale_statement,DI-05,True,True,DI-04 DI-05 XD-04,True,True,DI-05,206.0,"The KYC checks failed due to missing net pay credit on the statement, an unbalanced bank statement, and outdated period dates between the payslip and statement.",llm:ministral-3:3b,205.9,,scan photo scan
+case_049,payslip_arithmetic,DI-01,True,True,DI-01 XD-04,True,True,DI-01 XD-04,137.3,"The bank statement’s credited salary does not match the payslip’s net pay, and the payslip’s amounts do not add up correctly.",llm:ministral-3:3b,137.2,,scan scan scan
+case_050,expired_id,ID-02,True,True,ID-02,True,True,ID-02,102.8,"The identity document issued on 2015-05-23 expired on 2025-05-23, failing the rule that it must be valid on the onboarding date of 2026-12-07.",llm:ministral-3:3b,102.7,,clean photo clean
+case_051,name_mismatch_statement,XD-02,True,True,ID-03 XD-02,True,True,XD-02,133.8,The checks failed on the machine-readable zone check digits and the bank statement account holder matching the customer’s identity.,llm:ministral-3:3b,133.6,,clean clean photo
+case_052,salary_mismatch,XD-04,True,True,XD-04,True,True,XD-04,99.2,"The bank statement credited 1648.20 for salary, but the payslip shows a net pay of 2353.70.",llm:ministral-3:3b,99.0,,clean scan photo
+case_053,payslip_arithmetic,DI-01,True,True,DI-01 XD-04,True,True,DI-01 XD-04,139.0,"The bank statement’s credited salary does not match the payslip’s net pay, and the payslip’s amounts do not add up correctly.",llm:ministral-3:3b,138.9,,scan clean scan
+case_054,clean,,False,False,,False,False,,0.1,,,,,photo clean scan
+case_055,clean,,False,False,,False,False,,0.1,,,,,clean photo clean
+case_056,salary_mismatch,XD-04,True,True,XD-04,True,True,XD-04,90.1,The bank statement incorrectly credited 1936.12 instead of the payslip’s net pay of 2862.00 for Marianne Cohen’s salary during November 2026.,llm:ministral-3:3b,90.0,,photo photo clean
+case_057,sanctions_hit,AML-01,True,True,AML-01,True,True,AML-01,126.3,"The customer’s name matches a potential sanction list entry with the same date of birth, despite the customer’s identity document and bank account showing a different name.",llm:ministral-3:3b,126.2,,photo clean clean
+case_058,name_mismatch_payslip,XD-01,True,True,XD-01,True,True,XD-01,112.6,The KYC system failed to match the name on the payslip 'Mme DE GRUSON Merle' with the identity document 'VAN MALSEN MERLE VAN KUIJC'.,llm:ministral-3:3b,112.4,,photo clean photo
+case_059,clean,,True,False,ID-04,False,False,,90.3,The check failed because the printed document number (IDUT0DK0423616) does not match the machine-readable zone (DK0423616).,llm:ministral-3:3b,90.1,,scan clean clean
+case_060,clean,,False,False,,False,False,,0.1,,,,,scan scan scan

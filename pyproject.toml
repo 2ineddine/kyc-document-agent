@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kyc-assistant"
+version = "0.1.0"
+description = "KYC document extraction and compliance agent: OCR, a self-hosted Mistral model with Pydantic schemas, and a LangGraph workflow with human review"
+requires-python = ">=3.10"
+
+[project.scripts]
+kyc = "kyc_assistant.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]  # pycodestyle, pyflakes, import order, bugbear, pyupgrade

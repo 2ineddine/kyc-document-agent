@@ -1,0 +1,65 @@
+# Self-hosted deployment: Ollama serves Mistral's Ministral 3 3B (Q4_K_M, CPU), the KYC app talks to
+# it over a Docker network that has no route to the internet. Documents never leave the host.
+#
+#   1. Pull the model once (the only step that needs the internet):
+#        docker compose -f deploy/docker-compose.yml --profile setup run --rm pull
+#   2. Start the model server, then run a case:
+#        docker compose -f deploy/docker-compose.yml up -d ollama
+#        docker compose -f deploy/docker-compose.yml run --rm kyc kyc run --case-id C1 /docs/id.jpg ...
+#
+# Memory: about 4.3 GB for the model with a 4,096-token context and an 8-bit KV cache, so it runs on
+# a machine with 8 GB of RAM. No GPU needed; Ollama uses one if there is one.
+
+name: kyc-assistant
+
+x-ollama: &ollama
+  image: ${OLLAMA_IMAGE:-ollama/ollama:latest}   # pin the version you validated
+  volumes:
+    - ollama-models:/root/.ollama
+  environment:
+    - OLLAMA_CONTEXT_LENGTH=4096    # prompt and answer of the longest document fit
+    - OLLAMA_KV_CACHE_TYPE=q8_0     # halves the KV cache's memory
+    - OLLAMA_FLASH_ATTENTION=1
+    - OLLAMA_NUM_PARALLEL=1         # one request at a time: the CPU is the bottleneck
+    - OLLAMA_KEEP_ALIVE=4h          # keep the model loaded between cases
+
+services:
+  pull:
+    <<: *ollama
+    profiles: [setup]
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["ollama serve & until ollama list >/dev/null 2>&1; do sleep 1; done; ollama pull ministral-3:3b"]
+    networks: [egress]
+
+  ollama:
+    <<: *ollama
+    command: ["serve"]
+    # No published port: only the kyc service needs to reach the model.
+    networks: [internal]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      retries: 30
+
+  kyc:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    environment:
+      - KYC_LLM_BASE_URL=http://ollama:11434/v1   # private address: accepted by the local-only guard
+      - KYC_LLM_MODEL=ministral-3:3b
+    volumes:
+      - ../artifacts:/app/artifacts            # audit trail, checkpoints, caches
+      - ${KYC_DOCS:-../data}:/docs:ro          # the documents to process, read-only
+    networks: [internal]
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+networks:
+  internal:
+    internal: true    # no route to the internet for the app and the model server
+  egress: {}          # used only by the one-off model pull
+
+volumes:
+  ollama-models: {}

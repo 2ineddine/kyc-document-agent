@@ -1,0 +1,135 @@
+%=====================================================================
+\section{Results}
+%=====================================================================
+\subsection{Reading: \AccOverall{} of \FieldsScored{} fields exactly right}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{field_accuracy.pdf}
+\caption{Share of documents whose field the model read exactly right, by document type. The
+synthetic panels hold all \SynCases{} customers; the MIDV-2020 panel, \DocsMidvId{} mock identity
+documents of \MidvTypes{} countries.}
+\label{fig:fields}
+\end{figure}
+
+On the synthetic documents the model reads \AccSyn{} of the fields exactly right (95\%
+interval \AccSynLo{} to \AccSynHi{}): \AccSynId{} on identity documents, \AccPay{} on payslips,
+\AccStmt{} on bank statements. Of the \TxTrue{} statement operations, \TxMatched{} are read with
+their date, signed amount and label (precision and recall \TxP{}); \TxSign{} carry the wrong
+sign. The errors left are of a few known kinds: the two-letter monogram of the bank's logo read
+as part of its name, a nationality written as a word (UTOPIENNE) instead of its code, an
+address cut after its first line, and a credit read as a debit in the two-column statement
+layout, where nothing but the label tells a credit from a debit. \Retries{} documents needed a
+second answer after a validation error; none failed (\Failures{}).
+
+MIDV-2020 is much harder: \AccMidv{} (\AccMidvLo{} to \AccMidvHi{}), from \AccMidvClean{} on
+the template images to \AccMidvScan{} on scans and \AccMidvPhoto{} on phone photos
+(Table~\ref{tab:conditions}). Dates of birth are read well (\MidvBirth{}); names are not
+(surname \MidvSurname{}, given names \MidvGiven{}). The causes are visible in the errors: a
+Latin name printed beside its Greek form and mixed with it, a two-part Spanish
+surname cut to its first part, surname and given names swapped, a printed label taken for a
+name, letters outside the French alphabet (Azerbaijani Ğ and Ş, and its schwa) misread by the
+OCR. The model leaves the personal number empty on \MidvPersonalEmpty{} of the documents and the nationality on \MidvNationalityEmpty{}:
+each country labels them its own way, and the instructions name none of these labels. By type,
+accuracy runs from \MidvWorstAcc{} (\MidvWorstType{}) to \MidvBestAcc{} (\MidvBestType{}).
+Keywords classify all \ClassN{} synthetic documents correctly, the model being asked only when
+they do not decide; on MIDV-2020 they recognise \MidvKwOk{} of the \MidvN{} documents as identity
+documents.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+Documents & Clean & Scan & Phone photo \\
+\midrule
+\inputtable{generated/table_conditions.tex}
+\bottomrule
+\end{tabular}
+\caption{Fields read exactly right by capture condition (number of documents in brackets).
+For MIDV-2020, ``clean'' is the template image.}
+\label{tab:conditions}
+\end{table}
+
+\subsection{What the MRZ would add}\label{sec:mrz}
+
+\MrzDocs{} identity documents show an MRZ that the code could parse, \MrzValid{} of them with
+every check digit correct once the OCR's confusions are corrected by position. On these, the
+model reads the fields that the MRZ types (dates of birth and expiry, sex, nationality) right
+\MrzLlm{} of the time; taking them from the MRZ instead gives \MrzFused{}. The gain comes mostly
+from nationality codes and from dates on photos. A production version should keep both
+readings: the MRZ's values for the customer record, the printed zone's for the comparison of
+rule ID-04, which is what catches an altered printed field.
+
+\subsection{The agent: anomalies caught and clean files let through}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{llcccc}
+\toprule
+Anomaly & Rule & Cases & Oracle caught & Agent referred & Agent caught \\
+\midrule
+\inputtable{generated/table_agent.tex}
+\bottomrule
+\end{tabular}
+\caption{The agent on the \SynCases{} synthetic customers. \emph{Oracle}: the rules applied to
+the true values. \emph{Referred}: sent to a person; \emph{caught}: sent to a person with the
+anomaly's rule among the failed ones.}
+\label{tab:agent}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{agent_outcomes.pdf}
+\caption{Anomalies caught by their rule, by the agent and by the rules on the true values;
+last line, the clean customers approved without a person.}
+\label{fig:agent}
+\end{figure}
+
+All \AgentCaughtK{} planted anomalies are sent to a person because of the rule written for them
+(Table~\ref{tab:agent}, Figure~\ref{fig:agent}; 95\% interval \AgentCaughtLo{} to
+\AgentCaughtHi{}), as they are when the rules run on the true values. No altered file is
+approved.
+
+On the \AgentClean{} genuine customers, the rules on the true values refer none; the agent
+refers \AgentFalseRefK{} (\AgentFalseRef{}, interval \AgentFalseRefLo{} to \AgentFalseRefHi{}),
+each time because of a reading error: on the true values, the same rules pass. Failed rules in
+these cases:
+\FalseRefRules{}. A credit read as a debit makes a statement fail to balance (DI-04) and its
+salary disappear (XD-04); a surname read in place of the given name, or the MRZ's first
+characters copied into the document number, break the comparison with the MRZ (ID-04); a
+payslip name without its given name fails XD-01; one OCR misreading in an MRZ breaks a check
+digit (ID-03). This is the failure the design aims for: a reading error makes an integrity
+check fail and puts the file in front of a person, with the failed check in the briefing; it
+does not let an altered file through. Its cost is the analyst's time on \AgentFalseRefK{} of
+\AgentClean{} clean files. The two-column statements are the first thing to fix: keeping the
+column of each amount in the OCR text should remove most of the sign errors.
+
+For each referred case the model writes the reviewer's briefing from the failed checks and the
+fields read, in a median of \BriefSec{}~s (Figure~\ref{fig:briefing} shows one). It wrote
+\BriefByModel{} of the \BriefReferred{} briefings; when it fails, code writes the briefing from the
+failed checks, which happened \BriefByTemplate{} times. The schema gives each failed check its own
+point, so no briefing leaves one out. What the schema cannot prevent is a finding of the model's
+own: a check by code finds a rule that did not fail cited in \BriefOtherRules{} of the
+\BriefByModel{} briefings. Whether the briefings help an analyst was not measured, and a 3B model
+does make mistakes in them (Section~\ref{sec:limits}). The \AuditEvents{} events of the run form
+one hash chain, verified \AuditIntact{}.
+
+\input{generated/briefing_example.tex}
+
+\subsection{Time}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{latency.pdf}
+\caption{Median time per document on the laptop (Intel i5-6300U, 2 cores, no GPU): OCR, then
+the model's answer.}
+\label{fig:latency}
+\end{figure}
+
+A document takes \SecSynId{}~s for a synthetic identity document, \SecMidvId{}~s for a MIDV-2020
+one, \SecPay{}~s for a payslip and \SecStmt{}~s for a bank statement, of which the OCR takes a
+few seconds (\OcrSynId{} to \OcrPay{}~s). The rest is the model on two CPU cores, 3 to 4
+tokens a second for the answer: a statement is slow because its answer lists every operation.
+A customer's three documents take about eight minutes in a row, as Ollama answers one request
+at a time here, and a referred case another \BriefSec{}~s for its briefing. That is slow for a desk, but every step is local, and the answers are cached:
+re-running the evaluation, or the agent on the same documents, takes seconds.

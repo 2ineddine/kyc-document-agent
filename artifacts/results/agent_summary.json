@@ -1,0 +1,166 @@
+{
+ "cases": 60,
+ "clean": 24,
+ "anomalous": 36,
+ "anomalies_referred": {
+  "k": 36,
+  "n": 36,
+  "rate": 1.0,
+  "ci95": [
+   0.9035781695514236,
+   1.0
+  ]
+ },
+ "anomalies_caught": {
+  "k": 36,
+  "n": 36,
+  "rate": 1.0,
+  "ci95": [
+   0.9035781695514236,
+   1.0
+  ]
+ },
+ "false_referrals": {
+  "k": 7,
+  "n": 24,
+  "rate": 0.2916666666666667,
+  "ci95": [
+   0.14914460334164278,
+   0.49168063658709704
+  ]
+ },
+ "straight_through": {
+  "k": 17,
+  "n": 24,
+  "rate": 0.7083333333333334,
+  "ci95": [
+   0.508319363412903,
+   0.8508553966583573
+  ]
+ },
+ "oracle_anomalies_caught": {
+  "k": 36,
+  "n": 36,
+  "rate": 1.0,
+  "ci95": [
+   0.9035781695514236,
+   1.0
+  ]
+ },
+ "oracle_false_referrals": {
+  "k": 0,
+  "n": 24,
+  "rate": 0.0,
+  "ci95": [
+   0.0,
+   0.13798057582897535
+  ]
+ },
+ "false_referral_rules": {
+  "DI-04": 3,
+  "ID-04": 2,
+  "XD-04": 2,
+  "XD-01": 1,
+  "ID-03": 1
+ },
+ "by_anomaly": [
+  {
+   "anomaly": "cash_deposits",
+   "n": 3,
+   "referred": 3,
+   "caught": 3,
+   "oracle_caught": 3
+  },
+  {
+   "anomaly": "expired_id",
+   "n": 3,
+   "referred": 3,
+   "caught": 3,
+   "oracle_caught": 3
+  },
+  {
+   "anomaly": "high_risk_transfer",
+   "n": 3,
+   "referred": 3,
+   "caught": 3,
+   "oracle_caught": 3
+  },
+  {
+   "anomaly": "invalid_iban",
+   "n": 3,
+   "referred": 3,
+   "caught": 3,
+   "oracle_caught": 3
+  },
+  {
+   "anomaly": "mrz_tampered",
+   "n": 3,
+   "referred": 3,
+   "caught": 3,
+   "oracle_caught": 3
+  },
+  {
+   "anomaly": "name_mismatch_payslip",
+   "n": 3,
+   "referred": 3,
+   "caught": 3,
+   "oracle_caught": 3
+  },
+  {
+   "anomaly": "name_mismatch_statement",
+   "n": 3,
+   "referred": 3,
+   "caught": 3,
+   "oracle_caught": 3
+  },
+  {
+   "anomaly": "payslip_arithmetic",
+   "n": 3,
+   "referred": 3,
+   "caught": 3,
+   "oracle_caught": 3
+  },
+  {
+   "anomaly": "salary_mismatch",
+   "n": 3,
+   "referred": 3,
+   "caught": 3,
+   "oracle_caught": 3
+  },
+  {
+   "anomaly": "sanctions_hit",
+   "n": 3,
+   "referred": 3,
+   "caught": 3,
+   "oracle_caught": 3
+  },
+  {
+   "anomaly": "stale_statement",
+   "n": 3,
+   "referred": 3,
+   "caught": 3,
+   "oracle_caught": 3
+  },
+  {
+   "anomaly": "statement_unbalanced",
+   "n": 3,
+   "referred": 3,
+   "caught": 3,
+   "oracle_caught": 3
+  }
+ ],
+ "audit": {
+  "events": 360,
+  "chain_intact": true,
+  "broken_at": null
+ },
+ "median_case_seconds": 111.55,
+ "briefing": true,
+ "briefings": {
+  "referred": 43,
+  "by_model": 43,
+  "by_template": 0,
+  "cite_a_rule_that_did_not_fail": 0,
+  "median_seconds": 130.2
+ }
+}

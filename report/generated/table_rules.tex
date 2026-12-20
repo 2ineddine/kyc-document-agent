@@ -1,0 +1,17 @@
+EX-01 & Every required field could be read & high & FATF R.10; AMLD4 Art. 14(4) \\
+ID-01 & An identity document (passport or identity card) is provided & high & FATF R.10(a); AMLD4 Art. 13(1)(a); AMLR Art. 22(6); CMF Art. L. 561-5 and R. 561-5-1 \\
+ID-02 & The identity document is valid on the onboarding date & high & CMF Art. R. 561-5-1; EBA-RCO \\
+ID-03 & The machine-readable zone's check digits are correct & high & ICAO Doc 9303 Part 3, section 4.9 (check digits); Parts 4-5 (TD3 and TD1 layouts); EBA-RCO \\
+ID-04 & The printed fields match the machine-readable zone & high & ICAO Doc 9303 Part 3; EBA-RCO \\
+XD-01 & The payslip is in the name of the identified customer & high & FATF R.10(a) and (c); EBA-RF \\
+XD-02 & The bank statement's account holder is the identified customer & high & FATF R.10(a); EBA-RF \\
+XD-03 & The payslip and the bank statement show the same address & low & AMLR Art. 22(1) \\
+XD-04 & The salary credited on the statement matches the payslip's net pay & medium & FATF R.10(d); EBA-RF \\
+DI-01 & The payslip's amounts add up (gross - contributions - tax = net paid) & high & EBA-RCO; French payslip format \\
+DI-02 & The employer's SIRET number is well formed (Luhn key) & medium & INSEE \\
+DI-03 & The IBAN's check digits are correct & high & ISO 13616-1; ISO 7064 MOD 97-10 \\
+DI-04 & The statement balances (opening balance + operations = closing balance) & high & EBA-RCO \\
+DI-05 & The payslip and the statement are recent (end of period within 90 days) & medium & FATF R.10 and AMLD4 Art. 14(5); Common practice for supporting documents \\
+AML-01 & The customer's name does not match the UN Security Council consolidated sanctions list & high & FATF R.6 and R.7; A potential match is never cleared automatically \\
+AML-02 & No transfers with high-risk jurisdictions & high & FATF R.19; AMLD4 Art. 18a \\
+AML-03 & Cash deposits are consistent with the declared income & high & EBA-RF; FATF R.20 \\

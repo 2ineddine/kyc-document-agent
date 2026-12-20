@@ -1,0 +1,281 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[section]{placeins}  % floats stay in their section
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+\input{generated/numbers.tex}
+\makeatletter\newcommand{\inputtable}[1]{\@@input #1 }\makeatother % \input inside tabular
+\graphicspath{{generated/}}
+\definecolor{kycblue}{HTML}{257DE0}
+\definecolor{kycorange}{HTML}{F47230}
+
+\title{\textbf{A KYC assistant that keeps the documents on the bank's server}\\[2pt]
+\large Reading identity documents, payslips and bank statements with OCR and a local Mistral
+model, checking them against public AML guidance, and leaving every exception to a person}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+
+%=====================================================================
+\section*{Summary}
+%=====================================================================
+\input{summary.tex}
+
+%=====================================================================
+\section{The task}
+%=====================================================================
+To open an account, a bank must identify the customer and verify the identity on a reliable
+document (FATF Recommendation~10; AMLD4 Art.~13; in France, CMF Art.~L.~561-5), and
+understand where the money comes from. For a retail customer this means three documents:
+an identity card or passport, a recent payslip and a bank statement. An analyst reads them,
+types the fields, checks that they agree with each other, screens the name against the
+sanctions lists and looks at the transactions.
+
+The assistant does the reading and the checking. It reads each document into a validated
+record, applies \Rules{} rules taken from public guidance, approves the files where every
+rule passes and sends the others to a person, with a briefing that says what failed and why.
+The person approves, rejects, asks for documents or escalates. Every step, the model's and
+the person's, is written to an audit trail that cannot be edited without the change being
+detected.
+
+\textbf{Why the model runs locally.} Identity documents and bank statements are personal data.
+Sent to a hosted model, the provider becomes a processor under GDPR Art.~28 and, if it
+processes them outside the EEA, a transfer under Chapter~V. Here the model is
+Ministral~3~3B (Mistral AI, Apache~2.0 licence), quantised to 4 bits and served by Ollama on
+the same machine: it takes about 4.3~GB of memory and needs no GPU, so it runs on the laptop
+where every number of this report was measured (2 cores, 8~GB of RAM). The client refuses any
+endpoint that is not on the machine or the private network (Section~\ref{sec:deploy}).
+
+\textbf{Why the model does not decide.} The model reads documents and writes the reviewer's
+briefing. Whether a rule passes is computed by code from the fields read, so the same
+documents always give the same checks, and each check cites its source. No case is
+rejected without a person: GDPR Art.~22 restricts decisions based solely on automated
+processing that significantly affect a person, and refusing an account can be one.
+
+%=====================================================================
+\section{Data}
+%=====================================================================
+\textbf{Synthetic customers.} \SynCases{} fictitious customers, each with three documents
+rendered as images: an identity document of Utopia, the fictitious state of the ICAO
+specimens (an ID card, TD1 format, or a passport, TD3), whose machine-readable zone (MRZ)
+is built to ICAO Doc~9303 with valid check digits; a French payslip (gross pay, social
+contributions, net before tax, income tax withheld at source, net paid) from an employer
+with a valid SIRET number; and a one-month statement from an invented bank, on which the
+salary of the payslip is credited. Names, addresses and birth places come from Faker
+(French and other European locales). Each type of document has two layouts. Each image is
+then left clean (40\%), degraded as a scan (40\%: grey levels, skew, blur, noise, JPEG) or
+as a phone photo (20\%: perspective, uneven light, blur, stronger JPEG). The values are drawn
+first and the images rendered from them, so the truth of every field is known exactly.
+
+\SynClean{} customers are genuine and consistent. The other ones each carry one anomaly, of
+\SynAnomalyTypes{} types, \SynPerAnomaly{} customers per type (Table~\ref{tab:agent}): an
+expired document, an altered MRZ, a payslip or statement in another person's name, totals
+that do not add up, an altered IBAN, a statement too old, a salary that is not the one paid
+in, large cash deposits, a transfer with a country on the FATF lists, and a customer whose
+name and date of birth are those of a person on the UN Security Council sanctions list.
+
+\textbf{MIDV-2020} (Bulatov et al., 2022) is a public dataset of 1{,}000 mock identity
+documents of ten types: templates of real documents filled with fictitious people and
+generated faces, printed, then scanned and photographed. The field values were typed by
+the dataset's authors; they are the hand-annotated truth of this report. The Russian
+internal passport is left out (Cyrillic; the OCR model reads Latin script), which leaves
+\MidvTypes{} types: identity cards of Albania, Spain, Estonia, Finland and Slovakia, and
+passports of Azerbaijan, Greece, Latvia and Serbia. \MidvPerType{} documents per type are
+read in each of three captures: the template image, the upright scan and the phone photo.
+They are harder than the synthetic ones: real layouts, national languages, bilingual
+labels, holograms and backgrounds.
+
+%=====================================================================
+\section{Method}
+%=====================================================================
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  node distance=5mm and 8mm,
+  box/.style={draw=black!55, rounded corners=2pt, align=center, font=\small, inner sep=4pt,
+              minimum height=9mm},
+  llm/.style={box, fill=kycblue!12},
+  code/.style={box, fill=black!4},
+  human/.style={box, fill=kycorange!15},
+  >={Stealth[length=2mm]}]
+\node[code] (in) {intake};
+\node[llm, right=of in] (doc) {process document\\[-1pt]\footnotesize OCR, classify, extract\\[-2pt]\footnotesize (one per document)};
+\node[code, right=of doc] (rules) {run checks\\[-1pt]\footnotesize \Rules{} rules};
+\node[code, above right=2mm and 9mm of rules] (ok) {approve};
+\node[llm, below right=2mm and 9mm of rules] (brief) {brief\\[-1pt]\footnotesize reviewer's note};
+\node[human, right=of brief] (rev) {human review\\[-1pt]\footnotesize \texttt{interrupt()}};
+\draw[->] (in) -- (doc);
+\draw[->] (doc) -- (rules);
+\draw[->] (rules) |- node[pos=0.75, above, font=\scriptsize] {all pass} (ok);
+\draw[->] (rules) |- node[pos=0.75, below, font=\scriptsize] {a rule fails} (brief);
+\draw[->] (brief) -- (rev);
+\end{tikzpicture}
+\caption{The case as a LangGraph graph. Blue: the model; grey: code; orange: a person. The
+documents of a case are processed in parallel (\texttt{Send}); every node appends to the
+hash-chained audit trail; the state is checkpointed in SQLite, so the review can happen later,
+from another process.}
+\label{fig:graph}
+\end{figure}
+
+\textbf{Reading.} RapidOCR (PP-OCRv5 detection, Latin recognition, ONNX on CPU) turns the image
+into text lines, rebuilt into rows; wide gaps become `` $|$ '' so that table columns survive. On a
+tilted page (a phone photo) the rows follow the page's slope, found by a projection profile of
+the boxes' centres; without it, the amounts at the right end of a statement's rows slid onto the
+next row on the most tilted photos. The document is classified by keywords (an MRZ, a
+\emph{bulletin de paie}, a \emph{relev\'e de compte}), and by the model when no keyword
+decides. The model then gets the OCR text and a short guide for the document type, and
+answers in JSON constrained to the schema of a Pydantic model (\texttt{IdentityDocument},
+\texttt{Payslip}, \texttt{BankStatement}): every field is in the schema, nullable, so the model
+cannot skip one and writes \texttt{null} for what it cannot find. Pydantic validates the answer
+(dates in any of the printed formats, amounts in French formats to the cent); an invalid answer
+is sent back with the error, up to two times. Temperature 0; the answers are cached by a hash
+of model, prompt and schema, so every run of the evaluation is reproducible.
+
+\textbf{The MRZ is read by code.} The two or three lines at the bottom of a passport or card
+repeat its data with check digits (ICAO Doc~9303). The OCR's lines are parsed by position:
+in a field that holds digits, an O read by the OCR is a 0, in a field of letters a 0 is an O;
+then the check digits are verified (rule ID-03) and the MRZ is compared with the fields the
+model read from the printed zone (ID-04): an altered birth date or document number shows up
+as a disagreement. The record keeps the model's reading, so that the comparison stays
+possible; Section~\ref{sec:mrz} measures what taking the MRZ's values instead would add.
+
+\textbf{Checks.} The rules are listed in Table~\ref{tab:rules}, each with its source. They are
+deterministic and their thresholds are in the configuration. Names are compared token by
+token, accents, case and titles ignored, so ``Mme Hélène Dubois-Martin'' matches ``DUBOIS
+MARTIN HELENE''. Sanctions screening uses the UN Security Council consolidated list
+(\SanctionsPeople{} individuals, \SanctionsWithDob{} with a full date of birth): a fuzzy match on
+the full name or an alias, with at least two name tokens in common, is never cleared
+automatically; the reviewer sees the list entry and whether the dates of birth agree.
+Transfers are screened for the countries on the FATF lists of \FatfAsOf{} (3 under a call
+for action, 18 under increased monitoring), in French or English.
+
+\textbf{Routing.} A failed check of high or medium severity, or a check that could not be run
+(a field not read), sends the case to a person; a low-severity failure (the payslip and the
+statement show different addresses) is recorded only. Before the review, the model writes a
+briefing from the failed checks and the fields read: a summary, what to verify for each failed
+check, and at most three documents to ask for. Its schema is built for the case, with one
+required key per failed rule, so constrained decoding makes the model write one point for each
+failed check and for no other. If the model fails, code writes the briefing from the failed
+checks: the review never waits on the model. The graph then stops at a LangGraph
+\texttt{interrupt()}; the reviewer's decision (approve, reject, request documents, escalate)
+must come with a reason, and resumes the graph.
+
+\textbf{Audit trail.} Every event (case opened, document read with its SHA-256 and the model's
+output, checks with their results, briefing, decision and reviewer) is a row of an
+append-only SQLite table: triggers refuse updates and deletes, and each row carries the
+SHA-256 of the previous row and of itself, so a change to any past row breaks the chain
+from that row on. \texttt{kyc audit verify} checks the chain. AMLD4 Art.~40 requires the
+records of due diligence to be kept for five years.
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}l X l p{5.2cm}@{}}
+\toprule
+Rule & Check & Severity & Sources \\
+\midrule
+\inputtable{generated/table_rules.tex}
+\bottomrule
+\end{tabularx}
+\caption{The rules of configs/kyc\_rules.yaml. FATF: Recommendations; AMLD4: Directive (EU)
+2015/849 as amended; AMLR: Regulation (EU) 2024/1624 (applies from 10 July 2027); EBA-RF:
+EBA/GL/2021/02; EBA-RCO: EBA/GL/2022/15 on remote customer onboarding; CMF: Code mon\'etaire et
+financier.}
+\label{tab:rules}
+\end{table}
+
+\textbf{How the reading is scored.} Each field is compared with the truth after the
+normalisation of its kind: case, accents and punctuation ignored for names and addresses
+(a full name, on the payslip or the statement, may list its words in any order: French
+documents print ``NOM Pr\'enom'' as often as ``Pr\'enom NOM'', and the rules compare names word
+by word);
+separators for document numbers, IBAN and SIRET; the same calendar date for dates; within a
+cent for amounts. A field the model left empty counts as wrong; a field absent from the truth
+is not scored. Accuracy is the share of fields read exactly right, with 95\% Wilson intervals.
+Bank statement operations are matched one to one (same date and signed amount, a label
+similar once a card payment's trailing date is set aside) and scored by
+precision and recall. The agent is scored case by case: an anomaly is \emph{caught} when the
+case is sent to a person and the rule written for that anomaly is among the failed ones. The
+same rules run on the true values give the \emph{oracle}: what a perfect reader would catch.
+
+\input{results.tex}
+
+%=====================================================================
+\section{Deployment}\label{sec:deploy}
+%=====================================================================
+\texttt{deploy/docker-compose.yml} runs two containers on a Docker network with no route out
+(\texttt{internal: true}): Ollama serving the model, and the assistant, whose OCR models are
+fetched when its image is built. The model is pulled once by a setup profile, the only step
+that reaches the internet. No port is published: the documents enter through a mounted folder,
+and nothing can leave. The settings are those of the laptop (a 4{,}096-token context, an 8-bit
+KV cache, one request at a time), so the stack fits in 8~GB of RAM. The code is the same as on
+the laptop; only the endpoint changes (\texttt{KYC\_LLM\_BASE\_URL}). The client speaks the
+OpenAI-compatible API, so a GPU server running another engine needs no change to the code.
+
+%=====================================================================
+\section{Limits}\label{sec:limits}
+%=====================================================================
+\begin{itemize}\itemsep1pt
+\item \textbf{A 4-bit model on a CPU.} Quantised to 4 bits (Q4\_K\_M), the model may read
+slightly worse than Mistral's original weights, and it is slow: about a minute per identity
+document. The Docker deployment was not run on this machine (no Compose plugin); the same
+server, with the same settings, was run directly.
+\item \textbf{The payslip instructions were tuned on these payslips.} The first payslips
+showed three systematic misreadings: the tax base taken for the tax withheld, the employer's
+total of contributions for the employee's, and an empty employer name. The instructions were
+made explicit about these columns and every payslip was extracted again. The payslip
+accuracy is therefore that of a prompt written against these two layouts; a new layout may
+need the same work. The identity instructions were adjusted once, during development on a
+handful of synthetic documents (identity cards reported as passports), before any MIDV-2020
+document was read; the bank statement instructions were not changed after seeing results.
+\item \textbf{Most of the truth is synthetic.} Synthetic documents have clean fonts and
+French layouts that the generator controls, and their anomalies are the ones written into
+the generator. MIDV-2020 is the harder, independent test, but it holds identity documents
+only, and \DocsMidvId{} of them.
+\item \textbf{Authenticity is not checked.} The checks test the consistency of the data
+(check digits, totals, names across documents), not the physical document: no hologram,
+font or photo-substitution analysis, no liveness check, no comparison of the photo with a
+selfie, the kind of controls EBA/GL/2022/15 describes for remote onboarding.
+\item \textbf{The lists are snapshots.} The UN list is downloaded at setup; the FATF lists are
+those of \FatfAsOf{}. EU and national lists (and PEP lists, which are not public) are not
+screened.
+\item \textbf{No reviewer was in the loop.} The decisions of the demo are typed in by hand; the
+briefings were not rated by analysts. Their instructions and input format were revised twice
+after reading the briefings of four referred cases of this set: the first versions wrote
+markdown, invented findings under rules that had passed, and once ran until the request timed
+out. The model still makes mistakes: in the final run, of these four briefings, one restates a
+payslip's arithmetic wrongly, and one asks about the customer's nationality instead of the
+transfer that was flagged.
+\end{itemize}
+
+\textbf{References.}
+FATF (2012, as updated), \emph{International Standards on Combating Money Laundering and the
+Financing of Terrorism \& Proliferation} (the FATF Recommendations).
+Directive (EU) 2015/849 (AMLD4), as amended by Directive (EU) 2018/843.
+Regulation (EU) 2024/1624 (AMLR).
+EBA (2021), \emph{Guidelines on ML/TF risk factors}, EBA/GL/2021/02.
+EBA (2022), \emph{Guidelines on the use of remote customer onboarding solutions}, EBA/GL/2022/15.
+ICAO (2021), \emph{Doc 9303, Machine Readable Travel Documents}, 8th ed.
+Regulation (EU) 2016/679 (GDPR), Art.~22, 28 and Chapter~V.
+Bulatov, Emelianova, Tropin, Skoryukina, Chernyshova, Sheshkus, Usilin, Ming, Burie, Luqman,
+Arlazarov (2022), \emph{MIDV-2020: a comprehensive benchmark dataset for identity document
+analysis}, Computer Optics 46(2).
+Mistral AI (2025), \emph{Ministral 3}. Ollama, \texttt{ollama.com}; llama.cpp (GGUF
+quantisation, grammar-constrained decoding).
+
+\end{document}

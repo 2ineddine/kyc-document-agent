@@ -1,0 +1,30 @@
+A KYC onboarding assistant that reads a customer's identity document, payslip and bank
+statement, checks them against \Rules{} rules taken from public AML guidance, approves the
+clean files and puts every other one in front of a person. The model is Mistral's
+Ministral~3~3B, served by Ollama on the machine itself: no document leaves it, and the whole
+system runs on a laptop with 8~GB of RAM and no GPU.
+
+\begin{itemize}\itemsep1pt
+\item \textbf{Reading.} OCR (RapidOCR) and the model, whose answer is constrained to a Pydantic
+schema, read \AccSyn{} of the fields of \DocsSyn{} synthetic documents exactly right
+(identity documents \AccSynId{}, payslips \AccPay{}, bank statements \AccStmt{}; \TxMatched{}
+of \TxTrue{} statement operations). On \DocsMidvId{} mock identity documents of MIDV-2020, whose
+values were typed by hand by the dataset's authors, \AccMidv{}: \AccMidvClean{} on clean
+images, \AccMidvPhoto{} on phone photos.
+\item \textbf{The MRZ.} Parsed by code to ICAO Doc~9303, with OCR confusions corrected by
+position and check digits verified, it would raise the fields it repeats from \MrzLlm{} to
+\MrzFused{}.
+\item \textbf{The agent.} A LangGraph graph reads the documents in parallel, runs the rules,
+and stops at a human-review step (\texttt{interrupt()}) for every case with a failed check,
+with a briefing written by the model. All \AgentCaughtK{} planted anomalies, of
+\SynAnomalyTypes{} kinds, reach a person because of the right rule; \AgentStraightK{} of the
+\AgentClean{} genuine customers are approved straight through. The \AgentFalseRefK{} others are
+reading errors that a check caught, never an altered file let through.
+\item \textbf{Audit.} Every step, the model's and the reviewer's, is a row of an append-only
+SQLite table chained by SHA-256; the chain of the run's \AuditEvents{} events verifies.
+\item \textbf{Cost.} On two CPU cores a document takes from \SecSynId{}~s (an identity document) to
+\SecStmt{}~s (a bank statement), nearly all of it the model's.
+\end{itemize}
+\textbf{Next:} keep the column of each amount in the OCR text of two-column statements (the
+main cause of false referrals), name the national labels of personal numbers and
+nationalities in the instructions, and keep the MRZ's values in the customer record.

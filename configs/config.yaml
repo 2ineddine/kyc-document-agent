@@ -1,0 +1,87 @@
+# Every parameter of the pipeline, in the order the steps use them.
+# Paths are relative to the project root.
+
+seed: 2026
+
+# ---------------------------------------------------------------------------
+# Folders and files
+# ---------------------------------------------------------------------------
+paths:
+  synthetic: data/synthetic          # generated documents and their true content
+  midv: data/midv2020                # MIDV-2020 subset (templates, scans, photos)
+  sanctions: data/sanctions          # UN Security Council consolidated list (XML)
+  ocr_cache: artifacts/cache/ocr     # OCR boxes per image hash
+  llm_cache: artifacts/cache/llm     # model answers per (model, prompt, schema) hash
+  extractions: artifacts/extractions # one JSON per document: extracted fields and call metadata
+  results: artifacts/results         # evaluation tables (committed)
+  audit_db: artifacts/audit.sqlite   # hash-chained audit trail of every decision
+  checkpoints_db: artifacts/checkpoints.sqlite  # LangGraph state of paused cases
+  figures: report/generated          # figures and numbers of the results report
+
+# ---------------------------------------------------------------------------
+# Model server: any OpenAI-compatible endpoint on this machine or its private network.
+# Ollama serves the Q4_K_M GGUF of Ministral 3 3B (Mistral AI, Apache 2.0) on port 11434:
+# `make serve` on a laptop, or the ollama service of deploy/docker-compose.yml.
+# ---------------------------------------------------------------------------
+llm:
+  base_url: http://localhost:11434/v1
+  model: ministral-3:3b
+  temperature: 0
+  max_tokens: 2048
+  timeout_s: 900
+  max_retries: 2       # re-ask the model with the validation errors
+  allow_remote: false  # refuse an endpoint that resolves to a public address (GDPR: data stay in house)
+
+# ---------------------------------------------------------------------------
+# Step 1: synthetic customers
+# ---------------------------------------------------------------------------
+synthetic:
+  n_clean: 24               # customers whose three documents are genuine and consistent
+  n_per_anomaly: 3          # customers per anomaly type (12 types, people.ANOMALIES)
+  qualities: {clean: 0.4, scan: 0.4, photo: 0.2}  # capture condition of each document
+
+# ---------------------------------------------------------------------------
+# Step 2: public data
+# ---------------------------------------------------------------------------
+midv:
+  # MIDV-2020 (Bulatov et al. 2022), CC BY-SA 2.5. The nine types printed in Latin script.
+  doc_types: [alb_id, aze_passport, esp_id, est_id, fin_id, grc_passport, lva_passport, srb_passport, svk_id]
+  # Document NN is the same mock document in every archive. Photos 00-99 cycle through eight
+  # capture conditions (low light, outdoors, projective distortion, glare...): every tenth one
+  # covers each of them.
+  indices: ["00", "10", "20", "30", "40", "50", "60", "70", "80", "90"]
+  sources: [templates, scan_upright, photo]
+
+sanctions:
+  url: https://scsanctions.un.org/resources/xml/en/consolidated.xml
+
+# FATF statements of 30 October 2026 (plenary of 28-30 October 2026): call for action and
+# increased monitoring. Names as they may appear in French or English transaction labels.
+high_risk_jurisdictions:
+  as_of: 2026-10-30
+  call_for_action: [IRAN, COREE DU NORD, NORTH KOREA, DPRK, MYANMAR, BIRMANIE]
+  increased_monitoring: [ANGOLA, BOLIVIE, BOLIVIA, BOSNIE, BOSNIA, CAMEROUN, CAMEROON, HAITI, IRAK, IRAQ,
+                         KENYA, KOWEIT, KUWAIT, LAOS, LAO, LIBAN, LEBANON, NEPAL, PAPOUASIE, PAPUA,
+                         SOUDAN DU SUD, SOUTH SUDAN, SYRIE, SYRIA, VENEZUELA, VIETNAM, VIET NAM,
+                         ILES VIERGES BRITANNIQUES, BRITISH VIRGIN ISLANDS, YEMEN]
+
+# ---------------------------------------------------------------------------
+# KYC rules (configs/kyc_rules.yaml holds their titles, severities and sources)
+# ---------------------------------------------------------------------------
+kyc:
+  onboarding_date: 2026-12-07     # the "today" of every case
+  max_document_age_days: 90       # DI-05
+  name_token_similarity: 80       # XD-01/02: rapidfuzz ratio for two name tokens to match (one OCR error in 5 letters)
+  amount_tolerance: 0.02          # EUR, DI-01 / DI-04 / XD-04 (rounding of printed amounts)
+  cash_to_income_ratio: 0.5       # AML-03: cash deposits over the period above 50% of monthly net pay
+  cash_single_deposit: 10000      # AML-03: any single cash deposit from EUR 10,000
+  sanctions_threshold: 88         # AML-01: rapidfuzz token_set_ratio of full names
+  sanctions_min_tokens: 2         # AML-01: at least two name tokens in common
+
+# ---------------------------------------------------------------------------
+# Steps 6-7: evaluation
+# ---------------------------------------------------------------------------
+evaluation:
+  midv_per_type: 4                # MIDV-2020 documents per type and capture condition (9 x 4 x 3 = 108);
+                                  # on a laptop CPU an identity document takes about 75 s to extract
+  text_similarity: 0.9            # near-match threshold reported next to exact match (names, labels)
